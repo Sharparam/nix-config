@@ -50,6 +50,9 @@ in
 
         catppuccin.flavor = "macchiato";
 
+        gtk.enable = false;
+        home.pointerCursor.gtk.enable = false;
+
         programs = {
           bash.package = null;
           bun.enable = true;
