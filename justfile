@@ -34,7 +34,7 @@ test *args:
     nh {{ nh_sub }} test {{ args }}
 
 switch *args:
-    nh {{ nh_sub }} switch --show-activation-logs {{ args }}
+    nh {{ nh_sub }} switch {{ args }}
 
 boot *args:
     nh {{ nh_sub }} boot {{ args }}
