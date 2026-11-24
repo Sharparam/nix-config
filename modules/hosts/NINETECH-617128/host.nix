@@ -34,10 +34,10 @@ in
 
       homebrew = {
         taps = [
-          {
-            name = "libkrun/krun";
-            trusted = true;
-          }
+          # {
+          #   name = "libkrun/krun";
+          #   trusted = true;
+          # }
           {
             # Needed for MSSQL MCP
             name = "microsoft/mssql-release";
@@ -46,7 +46,7 @@ in
         ];
         brews = [
           "unixodbc" # Needed for MSSQL MCP
-          "libkrun/krun/krunkit"
+          # "libkrun/krun/krunkit"
           "msodbcsql17" # Needed for MSSQL MCP
           "openssl@3" # Needed for msodbcsql17, breaks with newer OpenSSL
         ];
