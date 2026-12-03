@@ -56,7 +56,9 @@ in
             enable = true;
             package = pkgs.claude-code;
             configDir = mkDefault "${config.xdg.configHome}/claude";
-            mutableSettings = mkDefault false;
+            # Having it mutable makes it less Nix-y, but commands like /effort requires modifying the settings file,
+            # and Claude Code refuses to follow proper XDG standards and keep application state in the proper place.
+            mutableSettings = mkDefault true;
             settings = {
               agentPushNotifEnabled = mkDefault true;
               editorMode = mkDefault "vim";
