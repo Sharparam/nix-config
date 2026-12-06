@@ -22,32 +22,27 @@ let
         default = defaultEmail;
       };
       git = mkOption {
-        type = types.attrsOf (
-          types.submodule {
+        type = types.submodule {
             options = {
               signingKey = mkOption {
                 type = types.nullOr types.str;
                 default = defaultGitSigningKey;
               };
             };
-          }
-        );
+          };
       };
       jujutsu = mkOption {
-        type = types.attrsOf (
-          types.submodule {
+        type = types.submodule {
             options = {
               signingKey = mkOption {
                 type = types.nullOr types.str;
                 default = defaultJjSigningKey;
               };
             };
-          }
-        );
+          };
       };
       ssh = mkOption {
-        type = types.attrsOf (
-          types.submodule {
+        type = types.submodule {
             options = {
               publicKey = mkOption {
                 type = types.str;
@@ -58,8 +53,7 @@ let
                 default = defaultAuthorizedKeys;
               };
             };
-          }
-        );
+          };
       };
     };
 in
@@ -67,9 +61,7 @@ in
   den.schema.user =
     { lib, ... }:
     {
-      # options = lib.mkMerge [
-      #   (userHomeOptions lib)
-      # ];
+      options = userHomeOptions lib;
 
       config =
         let
@@ -90,9 +82,7 @@ in
   den.schema.home =
     { lib, ... }:
     {
-      # options = lib.mkMerge [
-      #   (userHomeOptions lib)
-      # ];
+      options = userHomeOptions lib;
 
       config =
         let
