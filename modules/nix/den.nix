@@ -62,9 +62,14 @@ in
     (guardUserInclude den.provides.self')
   ];
 
-  den.schema.user = {
+  den.schema.host = {
     includes = [
       den.provides.mutual-provider
+    ];
+  };
+
+  den.schema.user = {
+    includes = [
       nixClass
     ];
   };
