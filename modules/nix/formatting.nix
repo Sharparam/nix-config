@@ -44,7 +44,6 @@
           shellcheck.enable = true;
           shfmt = {
             enable = true;
-            useEditorConfig = true;
           };
           # yamlfmt.enable = true;
         };
