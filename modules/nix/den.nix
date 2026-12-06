@@ -22,6 +22,28 @@ let
       fromAspect = _: lib.head aspect-chain;
       adaptArgs = lib.id;
     };
+
+  # WORKAROUND (den v0.19.0): the `inputs'`/`self'` batteries' `{ user, host }`
+  # include is unguarded, so in a standalone `user@host` home (which now binds a
+  # synthetic host and user) it fires alongside the `{ home }` include and
+  # `_module.args.inputs'` gets defined twice. Only run it for real hosts,
+  # matching the `? class` guards den already has on the other branches.
+  # Remove once fixed upstream.
+  guardUserInclude =
+    battery:
+    battery
+    // {
+      includes = map (
+        inc:
+        let
+          args = if lib.isFunction inc then lib.functionArgs inc else { };
+        in
+        if args ? user && args ? host then
+          { user, host }: if host ? class then inc { inherit user host; } else { }
+        else
+          inc
+      ) battery.includes;
+    };
 in
 {
   _module.args.__findFile = den.lib.__findFile;
@@ -36,8 +58,8 @@ in
   flake-file.inputs.den.url = "github:vic/den/v0.19.0";
 
   den.default.includes = [
-    den.provides.inputs'
-    den.provides.self'
+    (guardUserInclude den.provides.inputs')
+    (guardUserInclude den.provides.self')
   ];
 
   den.schema.user = {
