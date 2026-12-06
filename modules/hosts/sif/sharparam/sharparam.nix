@@ -1,8 +1,10 @@
-{den, ...}: let
+{ den, ... }:
+let
   hostname = "sif";
   username = "sharparam";
   identifier = "${username}@${hostname}";
-in {
+in
+{
   den.aspects."${username}".provides."${hostname}" = {
     includes = [
       den.aspects."${identifier}".provides.secrets

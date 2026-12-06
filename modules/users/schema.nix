@@ -23,37 +23,37 @@ let
       };
       git = mkOption {
         type = types.submodule {
-            options = {
-              signingKey = mkOption {
-                type = types.nullOr types.str;
-                default = defaultGitSigningKey;
-              };
+          options = {
+            signingKey = mkOption {
+              type = types.nullOr types.str;
+              default = defaultGitSigningKey;
             };
           };
+        };
       };
       jujutsu = mkOption {
         type = types.submodule {
-            options = {
-              signingKey = mkOption {
-                type = types.nullOr types.str;
-                default = defaultJjSigningKey;
-              };
+          options = {
+            signingKey = mkOption {
+              type = types.nullOr types.str;
+              default = defaultJjSigningKey;
             };
           };
+        };
       };
       ssh = mkOption {
         type = types.submodule {
-            options = {
-              publicKey = mkOption {
-                type = types.str;
-                default = _1PasswordPublicKey;
-              };
-              authorizedKeys = mkOption {
-                type = types.listOf types.str;
-                default = defaultAuthorizedKeys;
-              };
+          options = {
+            publicKey = mkOption {
+              type = types.str;
+              default = _1PasswordPublicKey;
+            };
+            authorizedKeys = mkOption {
+              type = types.listOf types.str;
+              default = defaultAuthorizedKeys;
             };
           };
+        };
       };
     };
 in

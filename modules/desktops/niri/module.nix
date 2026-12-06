@@ -1,63 +1,65 @@
-{lib, ...}: {
+{ lib, ... }: {
   den.aspects.desktops.provides.niri = {
-    nixos = {
-      config,
-      pkgs,
-      ...
-    }: {
-      environment.systemPackages = builtins.attrValues {
-        inherit
-          (pkgs)
-          fuzzel
-          mako
-          swayidle
-          swaylock
-          xwayland-satellite
-          ;
-      };
-
-      environment.sessionVariables = {
-        NIXOS_OZONE_WL = "1";
-      };
-
-      programs = {
-        niri = {
-          enable = true;
+    nixos =
+      {
+        config,
+        pkgs,
+        ...
+      }:
+      {
+        environment.systemPackages = builtins.attrValues {
+          inherit (pkgs)
+            fuzzel
+            mako
+            swayidle
+            swaylock
+            xwayland-satellite
+            ;
         };
-      };
 
-      services.greetd = {
-        settings = {
-          default_session = let
-            tuigreet = lib.getExe pkgs.tuigreet;
-            niri = config.programs.niri.package;
-          in {
-            command = "${tuigreet} --time --remember --asterisks --cmd ${niri}/bin/niri-session";
-            user = "greeter";
+        environment.sessionVariables = {
+          NIXOS_OZONE_WL = "1";
+        };
+
+        programs = {
+          niri = {
+            enable = true;
           };
         };
+
+        services.greetd = {
+          settings = {
+            default_session =
+              let
+                tuigreet = lib.getExe pkgs.tuigreet;
+                niri = config.programs.niri.package;
+              in
+              {
+                command = "${tuigreet} --time --remember --asterisks --cmd ${niri}/bin/niri-session";
+                user = "greeter";
+              };
+          };
+        };
+
+        services = {
+          gnome.gnome-keyring.enable = lib.mkDefault true;
+        };
+
+        security = {
+          pam.services.swaylock = { };
+          polkit.enable = lib.mkDefault true;
+        };
+
+        xdg.portal.config.niri = {
+          "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        };
       };
 
-      services = {
-        gnome.gnome-keyring.enable = lib.mkDefault true;
-      };
-
-      security = {
-        pam.services.swaylock = {};
-        polkit.enable = lib.mkDefault true;
-      };
-
-      xdg.portal.config.niri = {
-        "org.freedesktop.impl.portal.FileChooser" = ["gtk"];
-      };
-    };
-
-    homeManager = {pkgs, ...}: {
+    homeManager = { pkgs, ... }: {
       xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
       home.packages = builtins.attrValues {
-        inherit
-          (pkgs)
+        inherit (pkgs)
           swaybg
           xwayland-satellite
           ;

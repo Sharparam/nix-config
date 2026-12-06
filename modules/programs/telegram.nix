@@ -8,13 +8,14 @@
       };
     };
 
-    homeManager = {
-      lib,
-      pkgs,
-      ...
-    }:
+    homeManager =
+      {
+        lib,
+        pkgs,
+        ...
+      }:
       lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
-        home.packages = [pkgs.telegram-desktop];
+        home.packages = [ pkgs.telegram-desktop ];
       };
   };
 }

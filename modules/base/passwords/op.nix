@@ -57,7 +57,7 @@
         sessionVariables = {
           SSH_AUTH_SOCK = sshAuthSock;
         };
-        sops = config.sops;
+        inherit (config) sops;
       in
       {
         home.sessionVariables = sessionVariables;

@@ -22,8 +22,8 @@ let
       nixos =
         { config, pkgs, ... }:
         let
-          catppuccin = config.catppuccin;
-          cursors = catppuccin.cursors;
+          inherit (config) catppuccin;
+          inherit (catppuccin) cursors;
           cursors-pkg = pkgs.catppuccin-cursors."${catppuccin.flavor}${lib.toSentenceCase cursors.accent}";
           cursors-name = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
         in

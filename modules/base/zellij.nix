@@ -130,7 +130,7 @@ in
           in
           {
             # Commented aliases are provided by the completion generation
-            z = z;
+            inherit z;
             za = "${z} attach";
             zac = "${z} action";
             zd = "${z} delete-session";

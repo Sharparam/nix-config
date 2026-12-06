@@ -12,7 +12,7 @@ in
           # Daemon support is only in unstable
           daemon = {
             enable = true;
-            logLevel = logLevel;
+            inherit logLevel;
           };
           settings = {
             auto_sync = true;

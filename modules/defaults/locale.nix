@@ -1,4 +1,4 @@
-{ ... }:
+_:
 {
   den.default = {
     includes = [
