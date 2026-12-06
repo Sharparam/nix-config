@@ -55,7 +55,7 @@ in
 
   # other inputs may be defined at a module using them.
   # Does not have nixpkgs input(?)
-  flake-file.inputs.den.url = "github:vic/den/v0.19.0";
+  flake-file.inputs.den.url = "github:vic/den/v0.20.0";
 
   den.default.includes = [
     (guardUserInclude den.provides.inputs')
