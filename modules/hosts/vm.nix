@@ -9,6 +9,8 @@
 
   den.aspects.nixos = {
     includes = [
+      <base>
+      <catppuccin>
       (<den/tty-autologin> "sharparam")
     ];
 

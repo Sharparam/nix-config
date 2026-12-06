@@ -13,6 +13,7 @@
   den.aspects.sif = {
     includes = [
       <base>
+      <catppuccin>
       <boot/systemd-boot>
       <desktops/greetd>
       # <desktops/niri>

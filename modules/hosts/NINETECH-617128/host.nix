@@ -12,6 +12,7 @@ in
   den.aspects.${hostname} = {
     includes = [
       <base>
+      <catppuccin>
       <work>
 
       <programs/etcher>

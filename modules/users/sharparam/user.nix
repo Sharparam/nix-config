@@ -26,9 +26,16 @@
       <programs/helix>
     ];
 
-    darwin = {
-      # TODO: Configure better? Without hardcoding username
-      system.defaults.screencapture.location = "/Users/sharparam/Pictures/screenshots/";
+    provides.to-hosts = {
+      includes = [
+        <dev>
+        <programs/ai/claude>
+      ];
+
+      darwin = {
+        # TODO: Configure better? Without hardcoding username
+        system.defaults.screencapture.location = "/Users/sharparam/Pictures/screenshots/";
+      };
     };
 
     homeManager =

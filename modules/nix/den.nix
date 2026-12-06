@@ -5,24 +5,6 @@
   ...
 }:
 let
-  nixClass =
-    { class, aspect-chain }:
-    den.batteries.forward {
-      each = [
-        "nixos"
-        "darwin"
-        "homeManager"
-      ];
-      fromClass = _: "nix";
-      intoClass = lib.id;
-      intoPath = _: [
-        "nix"
-        "settings"
-      ];
-      fromAspect = _: lib.head aspect-chain;
-      adaptArgs = lib.id;
-    };
-
   # WORKAROUND (den v0.19.0): the `inputs'`/`self'` batteries' `{ user, host }`
   # include is unguarded, so in a standalone `user@host` home (which now binds a
   # synthetic host and user) it fires alongside the `{ home }` include and
@@ -57,6 +39,11 @@ in
   # Does not have nixpkgs input(?)
   flake-file.inputs.den.url = "github:vic/den/v0.20.0";
 
+  # Adopt den's post-v0.20 behaviour now.
+  # Remove when den drops transition defaults (2027-01-01).
+  # See: https://github.com/denful/den/issues/694
+  den.migrations.user-host-content.acknowledged = true;
+
   den.default.includes = [
     (guardUserInclude den.provides.inputs')
     (guardUserInclude den.provides.self')
@@ -65,12 +52,6 @@ in
   den.schema.host = {
     includes = [
       den.provides.mutual-provider
-    ];
-  };
-
-  den.schema.user = {
-    includes = [
-      nixClass
     ];
   };
 }
