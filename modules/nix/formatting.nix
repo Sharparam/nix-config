@@ -81,10 +81,8 @@
             # Nix
             "flake.nix"
             "*/flake.lock"
-            "modules/*"
             "dev/*"
             "docs/*"
-            "templates/*"
 
             # Age
             "*.age"
@@ -96,12 +94,26 @@
             # Web stuff
             "*.astro"
 
+            # KDL
+            "*.kdl"
+
+            # Rune
+            "*.rn"
+
             # Images
             "*.png"
             "*.jpg"
             "*.jpeg"
             "*.svg"
             "*.webp"
+
+            # Various non-formattable files in the module tree
+            "modules/base/compose/xcompose"
+            "modules/base/vim/vimrc"
+            "modules/defaults/editorconfig/editorconfig"
+
+            # False negatives in statusline script
+            "modules/programs/ai/claude/statusline-command.sh"
           ];
         };
       };
