@@ -98,18 +98,12 @@ let
         };
       };
   };
-
-  hmUserAspect = { host, user }: hmAspect;
-
-  hmHomeAspect = { home }: hmAspect;
-
-  hmAspects = [
-    hmUserAspect
-    hmHomeAspect
-  ];
 in
 {
   inherit flake-file;
 
-  den.aspects.catppuccin.includes = [ osAspect ] ++ hmAspects;
+  den.aspects.catppuccin.includes = [
+    osAspect
+    hmAspect
+  ];
 }

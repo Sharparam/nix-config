@@ -29,7 +29,11 @@ let
       };
   };
 
-  userHome = { host, user }: authKeysModule user.ssh.authorizedKeys;
+  # A standalone `user@host` home also binds host/user (den >= 0.19), but its
+  # user is a synthetic record without our schema fields. Only real hosts have
+  # a class; standalone homes are handled by `home` below.
+  userHome =
+    { host, user }: if host ? class then authKeysModule user.ssh.authorizedKeys else { };
   home = { home }: authKeysModule home.ssh.authorizedKeys;
 in
 {
