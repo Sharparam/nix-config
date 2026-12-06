@@ -18,7 +18,8 @@
         programs = {
           nixfmt.enable = true;
           deadnix = {
-            enable = true;
+            # Removing unused variables/parameters will break certain den patterns
+            enable = false;
             no-underscore = true;
           };
           statix.enable = true;
