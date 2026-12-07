@@ -1,7 +1,4 @@
-{ inputs, lib, ... }:
-let
-  inherit (lib) mkDefault;
-in
+{ inputs, ... }:
 {
   flake-file.inputs.direnv-instant = {
     url = "github:Mic92/direnv-instant";
@@ -9,30 +6,27 @@ in
   };
 
   den.aspects.base = {
-    homeManager =
-      { pkgs, ... }:
-      {
-        imports = [ inputs.direnv-instant.homeModules.direnv-instant ];
+    homeManager = {
+      imports = [ inputs.direnv-instant.homeModules.direnv-instant ];
 
-        programs = {
-          direnv = {
+      programs = {
+        direnv = {
+          enable = true;
+          nix-direnv = {
             enable = true;
-            nix-direnv = {
-              enable = true;
-              package = mkDefault pkgs.lixPackageSets.latest.nix-direnv;
-            };
-            config = {
-              global = {
-                load_dotenv = true;
-                strict_env = true;
-              };
-            };
           };
-
-          direnv-instant = {
-            enable = true;
+          config = {
+            global = {
+              load_dotenv = true;
+              strict_env = true;
+            };
           };
         };
+
+        direnv-instant = {
+          enable = true;
+        };
       };
+    };
   };
 }

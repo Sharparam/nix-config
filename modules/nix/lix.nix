@@ -1,7 +1,8 @@
 { lib, ... }:
 let
+  latest = pkgs: pkgs.lixPackageSets.lix_2_96;
   overlay = final: prev: {
-    inherit (prev.lixPackageSets.latest)
+    inherit (latest prev)
       # https://git.lix.systems/lix-project/lix/issues/980
       # nixpkgs-review
       # nix-direnv
@@ -15,7 +16,7 @@ let
     # nixd = prev.nixd;
 
     comma = prev.comma.override {
-      nix = final.lixPackageSets.latest.lix;
+      nix = (latest final).lix;
     };
 
     # cachix and devenv require CppNix for some reason
@@ -26,7 +27,8 @@ let
     # nixVersions = throw "CppNix bad, use Lix instead";
     lixPackageSets = prev.lixPackageSets.extend (
       finalSet: prevSet: {
-        lix_2_94 = throw "Upgrade to Lix 2.95 or newer";
+        lix_2_95 = throw "Upgrade to Lix 2.96 or newer";
+        latest = throw "`latest` is outdated, use `lix_2_96` explicitly";
       }
     );
   };
@@ -56,17 +58,28 @@ in
         nixpkgs.overlays = [ overlay ];
 
         nix = {
-          package = pkgs.lixPackageSets.latest.lix;
+          package = (latest pkgs).lix;
           settings = subs;
         };
       };
 
     homeManager =
       { pkgs, ... }:
+      let
+        inherit (latest pkgs) lix nix-direnv;
+      in
       {
         nix = {
-          package = lib.mkDefault pkgs.lixPackageSets.latest.lix;
+          package = lib.mkDefault lix;
           settings = subs;
+        };
+
+        programs = {
+          direnv.nix-direnv.package = nix-direnv;
+        };
+
+        services = {
+          lorri.nixPackage = lix;
         };
       };
   };

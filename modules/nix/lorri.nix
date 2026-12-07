@@ -9,7 +9,6 @@
       {
         services.lorri = {
           enable = pkgs.stdenv.hostPlatform.isLinux;
-          nixPackage = pkgs.lixPackageSets.latest.lix;
         };
       };
   };
