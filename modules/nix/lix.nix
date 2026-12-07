@@ -6,8 +6,13 @@ let
       # https://git.lix.systems/lix-project/lix/issues/980
       # nixpkgs-review
       # nix-direnv
+      nix-du
       nix-eval-jobs
       nix-fast-build
+      nix-init
+      nix-update
+      nixos-anywhere
+      # nil
       # nurl
       colmena
       ;
