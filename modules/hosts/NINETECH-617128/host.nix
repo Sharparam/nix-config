@@ -25,6 +25,7 @@ in
       <programs/steermouse>
       <programs/sweet-home3d>
       <programs/tailscale>
+      <programs/xcode>
     ];
 
     darwin = { pkgs, ... }: {
