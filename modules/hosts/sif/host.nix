@@ -81,7 +81,10 @@
       system.stateVersion = "26.11"; # Did you read the comment?
     };
 
-    homeManager = { pkgs, ... }: {
+    provides.to-users = {
+      homeManager = {
+        home.stateVersion = "26.11";
+      };
     };
   };
 }
