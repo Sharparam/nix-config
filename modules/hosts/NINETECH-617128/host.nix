@@ -29,7 +29,7 @@ in
     ];
 
     darwin = { pkgs, ... }: {
-      system.stateVersion = 6;
+      system.stateVersion = 7;
       environment.systemPath = [ "/opt/homebrew/bin" ];
 
       environment.systemPackages = [ pkgs.local.fix-keyboard ];
