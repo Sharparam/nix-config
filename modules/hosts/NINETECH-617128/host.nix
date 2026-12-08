@@ -70,7 +70,7 @@ in
         # vscode.fhs doesn't work on nix-darwin
         programs.vscode.enable = false;
 
-        home.stateVersion = "25.11";
+        home.stateVersion = "26.11";
       };
     };
   };
