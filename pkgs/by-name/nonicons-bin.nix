@@ -5,16 +5,16 @@
   ...
 }:
 let
-  # Fetched at 2025-02-02T18:13:00T+01:00
-  url = "https://github.com/ya2s/nonicons/raw/5f56cf09167d2dcf5520bc0399f7019a7fea65d3/dist/nonicons.ttf";
+  # Fetched on 2026-12-08T12:05:00+01:00
+  url = "https://github.com/ya2s/nonicons/raw/a7d49eef27d1143b03a4eeb33859f411b9e93490/dist/nonicons.ttf";
 in
 stdenv.mkDerivation {
   pname = "nonicons-bin";
-  version = "0-unstable-2024-12-12";
+  version = "0-unstable-2026-03-12";
 
   src = fetchurl {
     inherit url;
-    sha256 = "sha256-25k4k7IUzmrYO1TF4ErDia1VT0vMxqQZuWviiesU1qc=";
+    sha256 = "sha256-C1GGPViiVjDb/cMwSJIv2zQnJfQpbUVe6DTyjhOHJiU=";
   };
 
   dontUnpack = true;
