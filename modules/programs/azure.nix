@@ -21,6 +21,15 @@
 
           inherit (pkgs.azure-cli-extensions)
             account
+            application-insights
+            azure-devops
+            cdn
+            containerapp
+            front-door
+            fzf
+            log-analytics
+            subscription
+            webapp
             ;
         };
       };
