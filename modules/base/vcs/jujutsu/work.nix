@@ -10,10 +10,13 @@
           tomlFormat.generate "work.toml" {
             "--when".repositories = [
               "~/projects/work/ninetech/"
+              "~/projects/ninetech/"
               "~/projects/serveit/"
               "~/projects/toolpal/"
               "~/projects/plendo/"
+              "~/projects/wurth/"
               "~/repos/ssh.dev.azure.com/v3/ToolPal/"
+              "~/repos/ssh.dev.azure.com/v3/wurthse/"
             ];
             user = {
               name = "Adam Hellberg";

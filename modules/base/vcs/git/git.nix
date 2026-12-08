@@ -97,6 +97,10 @@ in
                 contents = ninetechConfig;
               }
               {
+                condition = "gitdir:~/projects/ninetech/";
+                contents = ninetechConfig;
+              }
+              {
                 condition = "gitdir:~/projects/serveit/";
                 contents = ninetechConfig;
               }
@@ -109,7 +113,15 @@ in
                 contents = ninetechConfig;
               }
               {
+                condition = "gitdir:~/projects/wurth/";
+                contents = ninetechConfig;
+              }
+              {
                 condition = "gitdir:~/repos/ssh.dev.azure.com/v3/ToolPal/";
+                contents = ninetechConfig;
+              }
+              {
+                condition = "gitdir:~/repos/ssh.dev.azure.com/v3/wurthse/";
                 contents = ninetechConfig;
               }
             ];
