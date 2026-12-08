@@ -10,6 +10,7 @@ in
         homeDir = config.home.homeDirectory;
       in
       {
+        home.preferXdgDirectories = mkDefault true;
         xdg.userDirs = {
           enable = mkDefault true;
           createDirectories = mkDefault true;
