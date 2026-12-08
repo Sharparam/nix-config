@@ -79,7 +79,7 @@ in
           "zsh/zshrc.d/10-perl5.zsh".source = ./zshrc.d/10-perl5.zsh;
         };
 
-        home.stateVersion = "25.11";
+        home.stateVersion = "26.11";
       };
   };
 }
