@@ -5,6 +5,9 @@ in
   den.aspects.base = {
     homeManager =
       { config, lib, ... }:
+      let
+        inherit (lib) mkDefault;
+      in
       {
         programs.atuin = {
           enable = true;
@@ -28,6 +31,9 @@ in
             };
             sync = {
               records = true;
+            };
+            tmux = {
+              enabled = mkDefault true;
             };
           };
         };
