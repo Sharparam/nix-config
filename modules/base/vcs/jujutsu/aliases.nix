@@ -33,6 +33,7 @@
           jgpc = "${jj} git push --change";
           jgpd = "${jj} git push --deleted";
           jgpn = "${jj} git push --named";
+          jgpr = "${jj} git push --remote '*'";
           jgpt = "${jj} git push --tracked";
           jl = "${jj} log";
           jn = "${jj} new";
