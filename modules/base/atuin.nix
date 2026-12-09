@@ -36,9 +36,6 @@ in
             pty_proxy = {
               enabled = mkDefault true;
             };
-            sync = {
-              records = true;
-            };
             threads = {
               enabled = mkDefault true;
             };
