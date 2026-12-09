@@ -33,6 +33,13 @@
       {
         home.packages = [ pkgs.vim ];
       };
+
+    provides.to-users = {
+      homeManager = {
+        programs.radicle.enable = false;
+        services.radicle.node.enable = false;
+      };
+    };
   };
 
   perSystem =
