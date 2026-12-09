@@ -29,6 +29,13 @@ in
             logs = {
               level = logLevel;
             };
+            output = {
+              enabled = mkDefault true;
+              max_disk_usage = mkDefault "1GB";
+            };
+            pty_proxy = {
+              enabled = mkDefault true;
+            };
             sync = {
               records = true;
             };
