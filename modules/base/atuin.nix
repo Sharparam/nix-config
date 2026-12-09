@@ -45,7 +45,7 @@ in
                       type = "command";
                     }
                   ];
-                  matcher = "Bash";
+                  matcher = "^Bash$";
                 }
               ];
               PostToolUseFailure = [
@@ -56,7 +56,7 @@ in
                       type = "command";
                     }
                   ];
-                  matcher = "Bash";
+                  matcher = "^Bash$";
                 }
               ];
               PreToolUse = [
@@ -67,7 +67,18 @@ in
                       type = "command";
                     }
                   ];
-                  matcher = "Bash";
+                  matcher = "^Bash$";
+                }
+              ];
+              SessionStart = [
+                {
+                  hooks = [
+                    {
+                      command = "${atuin} hook claude-code";
+                      type = "command";
+                    }
+                  ];
+                  matcher = ".*";
                 }
               ];
             };
