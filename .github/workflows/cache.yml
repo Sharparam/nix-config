@@ -17,6 +17,8 @@ jobs:
   build:
     name: ${{ matrix.system }}
     runs-on: ${{ matrix.runner }}
+    # Default timeout is 6 hours (360 minutes)
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
