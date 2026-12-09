@@ -39,6 +39,9 @@ in
             sync = {
               records = true;
             };
+            threads = {
+              enabled = mkDefault true;
+            };
             tmux = {
               enabled = mkDefault true;
             };
