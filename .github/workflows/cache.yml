@@ -60,7 +60,7 @@ jobs:
           skipPush: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Build
-        run: nix build --no-link --print-build-logs ${{ matrix.targets }}
+        run: nix build --no-link --print-build-logs --keep-going ${{ matrix.targets }}
 
       # Not `nix flake check`: it evaluates every configuration for every
       # system, and the configs use import-from-derivation (catppuccin), which
