@@ -1,0 +1,81 @@
+name: Build and cache
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: aarch64-darwin
+            runner: macos-latest
+            targets: >-
+              .#darwinConfigurations.NINETECH-617128.system
+            extra_nix_config: ""
+
+          - system: x86_64-linux
+            runner: ubuntu-latest
+            # One job for all Linux targets so shared paths (fonts, nvf plugins,
+            # claude-code, …) are only built once.
+            targets: >-
+              .#nixosConfigurations.sif.config.system.build.toplevel
+              .#packages.x86_64-linux.vm
+              '.#homeConfigurations."sharparam@melina".activationPackage'
+            # nothing-but-nix mounts the freed space at /nix; build there too.
+            extra_nix_config: |
+              build-dir = /nix/build
+
+    steps:
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        uses: wimpysworld/nothing-but-nix@v12
+
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          # Same third-party caches the configs use, so CI substitutes instead
+          # of rebuilding what's already published upstream.
+          extra_nix_config: |
+            extra-substituters = https://nix-community.cachix.org https://cache.numtide.com https://nvf.cachix.org https://claude-code.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI= claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk=
+            ${{ matrix.extra_nix_config }}
+
+      - uses: cachix/cachix-action@v18
+        with:
+          name: sharparam
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          # Only main gets pushed; PRs read from the cache but don't fill the
+          # 5 GB quota with throwaway builds.
+          skipPush: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Build
+        run: nix build --no-link --print-build-logs ${{ matrix.targets }}
+
+      # Not `nix flake check`: it evaluates every configuration for every
+      # system, and the configs use import-from-derivation (catppuccin), which
+      # needs a builder for the other platform. Build this system's checks
+      # instead. Runs after Build so a formatting slip doesn't stop the cache
+      # from being filled.
+      - name: Checks
+        env:
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          nix eval --json ".#checks.$SYSTEM" --apply builtins.attrNames \
+            | jq -r --arg s "$SYSTEM" '.[] | ".#checks.\($s).\(.)"' \
+            | xargs nix build --no-link --print-build-logs
