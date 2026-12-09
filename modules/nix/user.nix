@@ -14,7 +14,7 @@ let
       }:
       lib.optional (host ? class && home == null) (
         den.lib.policy.provide {
-          class = host.class;
+          inherit (host) class;
           module.nix.settings.${setting} = [ user.userName ];
           receiver = host;
         }

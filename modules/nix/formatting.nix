@@ -14,7 +14,6 @@
     {
       packages.fmt = self'.formatter;
       treefmt = {
-        projectRoot = inputs.flake-file;
         programs = {
           nixfmt.enable = true;
           deadnix = {
