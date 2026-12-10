@@ -21,6 +21,7 @@ in
       <programs/google-chrome>
       <programs/obs>
       <programs/proton-drive>
+      <programs/rex>
       <programs/skhd>
       <programs/steermouse>
       <programs/sweet-home3d>
@@ -62,6 +63,8 @@ in
       includes = [
         <desktops/paneru>
         <work>
+
+        <programs/rex>
       ];
 
       homeManager = {
