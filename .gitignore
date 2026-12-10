@@ -11,3 +11,6 @@ age_host_identity
 
 # Ignore VM files
 *.qcow2
+
+# Ignore 1Password plugin configs
+.op/plugins/*
