@@ -45,6 +45,7 @@
           shfmt = {
             enable = true;
           };
+          stylua.enable = true;
           # yamlfmt.enable = true;
         };
         settings = {
