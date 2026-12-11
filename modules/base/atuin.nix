@@ -4,9 +4,15 @@ in
 {
   den.aspects.base = {
     homeManager =
-      { config, lib, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
       let
-        inherit (lib) mkDefault;
+        inherit (lib) mkDefault mkIf;
+        inherit (pkgs.stdenv.hostPlatform) isDarwin;
       in
       {
         programs.atuin = {
@@ -43,6 +49,9 @@ in
               enabled = mkDefault true;
             };
           };
+        };
+        launchd.agents.atuin-daemon = mkIf isDarwin {
+          config.EnvironmentVariables.CLAUDE_CONFIG_DIR = config.programs.claude-code.configDir;
         };
         programs.claude-code.settings =
           let
