@@ -29,8 +29,8 @@ in
       in
       mkMerge [
         {
-          programs.radicle.enable = mkDefault true;
-          services.radicle.node.enable = mkDefault true;
+          programs.radicle.enable = mkDefault false;
+          services.radicle.node.enable = mkDefault false;
         }
 
         # Enable flags outside this block: HM services.radicle.node.enable

@@ -83,6 +83,11 @@ in
               credential.helper = "libsecret";
             };
           };
+          radicle.enable = true;
+        };
+
+        services = {
+          radicle.node.enable = true;
         };
 
         xdg.configFile = {
