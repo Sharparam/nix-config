@@ -83,7 +83,6 @@ in
               credential.helper = "libsecret";
             };
           };
-          vesktop.enable = false;
         };
 
         xdg.configFile = {
