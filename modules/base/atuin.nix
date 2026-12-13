@@ -53,6 +53,9 @@ in
         launchd.agents.atuin-daemon = mkIf isDarwin {
           config.EnvironmentVariables.CLAUDE_CONFIG_DIR = config.programs.claude-code.configDir;
         };
+        systemd.user.services.atuin-daemon = mkIf (!isDarwin) {
+          Service.Environment = [ "CLAUDE_CONFIG_DIR=${config.programs.claude-code.configDir}" ];
+        };
         programs.claude-code.settings =
           let
             atuin = lib.getExe config.programs.atuin.package;
