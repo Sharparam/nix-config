@@ -22,8 +22,7 @@
     "sops-nix": "github:Mic92/sops-nix",
     "systems": "github:nix-systems/default",
     "tack": "github:manic-systems/tack",
-    "treefmt-nix": "github:numtide/treefmt-nix",
-    "zellij-plugins": "github:Sharparam/zellij-plugins-nix"
+    "treefmt-nix": "github:numtide/treefmt-nix"
   },
   "catppuccin": {
     "type": "github",
@@ -242,15 +241,6 @@
     "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
     "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
     "lastModified": 1796678579,
-    "public": true
-  },
-  "zellij-plugins": {
-    "type": "github",
-    "owner": "Sharparam",
-    "repo": "zellij-plugins-nix",
-    "rev": "916e51a3da82906948018625eb0dd252b5436001",
-    "narHash": "sha256-TfZR6Keli3p80O8zdq1Znc4d97MTpFvo6fqOBCiCqs4=",
-    "lastModified": 1775129286,
     "public": true
   }
 }

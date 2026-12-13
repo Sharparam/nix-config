@@ -93,7 +93,3 @@ url = "github:manic-systems/tack"
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
 follows = { nixpkgs = "nixpkgs" }
-
-[inputs.zellij-plugins]
-url = "github:Sharparam/zellij-plugins-nix"
-follows = { nixpkgs = "nixpkgs" }

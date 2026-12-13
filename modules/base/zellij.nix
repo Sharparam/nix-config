@@ -1,20 +1,14 @@
-{ inputs, lib, ... }:
+{ lib, ... }:
 let
   autoAttach = false;
 in
 {
-  flake-file.inputs.zellij-plugins = {
-    url = "github:Sharparam/zellij-plugins-nix";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
   den.aspects.base = {
     homeManager =
-      { pkgs, inputs', ... }:
+      { pkgs, ... }:
       let
         pkg = pkgs.zellij;
         zellij = lib.getExe pkg;
-        zellijPlugins = inputs'.zellij-plugins.packages;
       in
       {
         programs.zellij = {
@@ -25,6 +19,11 @@ in
           enableFishIntegration = autoAttach;
           attachExistingSession = autoAttach;
           exitShellOnExit = false;
+          plugins = builtins.attrValues {
+            inherit (pkgs.zellijPlugins)
+              autolock
+              ;
+          };
           settings = {
             attach_to_session = true;
             session_name = "default";
@@ -38,9 +37,6 @@ in
               };
 
               autolock = {
-                _props = {
-                  location = "file:${zellijPlugins.zellij-autolock}/bin/zellij-autolock.wasm";
-                };
                 is_enabled = true;
                 triggers = lib.join "|" [
                   "atuin"
@@ -53,9 +49,6 @@ in
                   "zoxide"
                 ];
               };
-            };
-            load_plugins = {
-              autolock = { };
             };
           };
         };
