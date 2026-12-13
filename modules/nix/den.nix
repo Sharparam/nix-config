@@ -5,7 +5,7 @@
   ...
 }:
 let
-  # WORKAROUND (den v0.19.0): the `inputs'`/`self'` batteries' `{ user, host }`
+  # WORKAROUND (den v0.20.0): the `inputs'`/`self'` batteries' `{ user, host }`
   # include is unguarded, so in a standalone `user@host` home (which now binds a
   # synthetic host and user) it fires alongside the `{ home }` include and
   # `_module.args.inputs'` gets defined twice. Only run it for real hosts,
