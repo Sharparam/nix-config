@@ -31,6 +31,7 @@ in
           homeManager =
             { pkgs, ... }:
             {
+              nix.settings.use-xdg-base-directories = true;
               home.packages = packages pkgs;
             };
         }
