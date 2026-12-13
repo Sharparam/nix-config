@@ -63,10 +63,6 @@ in
         programs = {
           bash.package = null;
           bun.enable = true;
-          ghostty = {
-            package = null;
-            systemd.enable = false;
-          };
           git = {
             settings = {
               core.askPass = "/usr/bin/ksshaskpass";
