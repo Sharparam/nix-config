@@ -10,6 +10,7 @@
   den.aspects.nixos = {
     includes = [
       <base>
+      <networking/networkmanager>
       <catppuccin>
       (<den/tty-autologin> "sharparam")
     ];
