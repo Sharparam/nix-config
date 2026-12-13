@@ -83,7 +83,6 @@ in
               credential.helper = "libsecret";
             };
           };
-          nushell.package = null;
           vesktop.enable = false;
           zsh = {
             # package = null; # Use Arch Linux package
