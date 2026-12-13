@@ -85,6 +85,9 @@
             "dev/*"
             "docs/*"
 
+            # Tack
+            ".tack/*"
+
             # Age
             "*.age"
 
