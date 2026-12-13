@@ -19,13 +19,24 @@ in
     url = "github:manic-systems/tack";
   };
 
-  # We use unstable, where tack seems to be up to date enough
-  # if this stops being the case, re-enable the lines below that pull tack
-  # from the flake on GitHub instead.
-  flake-file.tack.package = pkgs: pkgs.tack;
+  flake-file.tack = {
+    # We use unstable, where tack seems to be up to date enough
+    # if this stops being the case, re-enable the lines below that pull tack
+    # from the flake on GitHub instead.
+    package = pkgs: pkgs.tack;
+    # package =
+    #   pkgs: inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default or pkgs.tack;
 
-  # flake-file.tack.package =
-  #   pkgs: inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default or pkgs.tack;
+    recomposable = true;
+
+    allFollow = {
+      crane = "crane";
+      flake-parts = "flake-parts";
+      nix-darwin = "darwin";
+      nixpkgs-lib = "nixpkgs-lib";
+      systems = "systems";
+    };
+  };
 
   den.default =
     let
