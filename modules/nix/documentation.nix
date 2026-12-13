@@ -12,6 +12,7 @@ in
     };
 
     nixos.documentation = {
+      dev.enable = mkDefault false;
       nixos.enable = mkDefault false;
     };
   };
