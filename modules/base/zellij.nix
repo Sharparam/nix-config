@@ -15,7 +15,6 @@ in
         pkg = pkgs.zellij;
         zellij = lib.getExe pkg;
         zellijPlugins = inputs'.zellij-plugins.packages;
-        sed = lib.getExe pkgs.gnused;
       in
       {
         programs.zellij = {
