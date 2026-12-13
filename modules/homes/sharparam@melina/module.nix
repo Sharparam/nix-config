@@ -84,9 +84,6 @@ in
             };
           };
           vesktop.enable = false;
-          zsh = {
-            # package = null; # Use Arch Linux package
-          };
         };
 
         xdg.configFile = {
