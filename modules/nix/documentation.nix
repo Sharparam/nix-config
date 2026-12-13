@@ -1,14 +1,18 @@
+{ lib, ... }:
+let
+  inherit (lib) mkDefault;
+in
 {
   den.default = {
     os.documentation = {
-      enable = false;
-      doc.enable = false;
-      info.enable = false;
-      man.enable = false;
+      enable = mkDefault false;
+      doc.enable = mkDefault false;
+      info.enable = mkDefault false;
+      man.enable = mkDefault false;
     };
 
     nixos.documentation = {
-      nixos.enable = false;
+      nixos.enable = mkDefault false;
     };
   };
 }
