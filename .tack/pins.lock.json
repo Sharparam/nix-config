@@ -43,6 +43,14 @@
     "lastModified": 1797019289,
     "public": true
   },
+  "crane": {
+    "type": "github",
+    "owner": "ipetkov",
+    "repo": "crane",
+    "rev": "508ff4829aefddee8ea62291e86b144b58365724",
+    "narHash": "sha256-6VCYI5xashcnAR1lambqt9FGh0F6kYhg1P2Z0VDlr48=",
+    "lastModified": 1785541369
+  },
   "darwin": {
     "type": "github",
     "owner": "nix-darwin",
@@ -128,9 +136,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
-    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
-    "lastModified": 1796554698,
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
     "public": true
   },
   "nixos-hardware": {
@@ -149,6 +157,14 @@
     "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
     "lastModified": 1796840808
   },
+  "nixpkgs-lib": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nixpkgs.lib",
+    "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+    "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+    "lastModified": 1795928076
+  },
   "nixpkgs-stable": {
     "type": "tarball",
     "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15885.d80303f81960/nixexprs.tar.zst?lastModified=1796961681&rev=d80303f81960ce9fb2a936d5346dc2d84b847b6f",
@@ -160,9 +176,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "7d5716304a121d836dbe67ba15555390ddf6cc8b",
-    "narHash": "sha256-1R/SPnMQ19WtNSt/d7zeMbTg0Ml3mp5QWzP7oUDoeCQ=",
-    "lastModified": 1797178501,
+    "rev": "71bade4269fc0f1ef09b1482957325a96c405155",
+    "narHash": "sha256-x50IfjYz+vn8N3wlFA9oAvbcdhxXLnpcluzEhxTWc5c=",
+    "lastModified": 1797184855,
     "public": true
   },
   "nvf": {
