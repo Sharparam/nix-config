@@ -13,19 +13,29 @@ in
     includes = [
       <base>
       <catppuccin>
+      <fonts>
+
+      <dev>
       <work>
 
+      <programs/_1password>
+      <programs/ai/claude>
       <programs/etcher>
       <programs/firefox>
+      <programs/ghostty>
       <programs/gitup>
       <programs/google-chrome>
+      <programs/kde-connect>
       <programs/obs>
       <programs/proton-drive>
       <programs/rex>
+      <programs/signal>
       <programs/skhd>
+      <programs/spotify>
       <programs/steermouse>
       <programs/sweet-home3d>
       <programs/tailscale>
+      <programs/telegram>
       <programs/xcode>
     ];
 
@@ -62,8 +72,19 @@ in
     provides.to-users = {
       includes = [
         <desktops/paneru>
+        <fonts>
+
+        <dev>
         <work>
 
+        <ssh/home>
+
+        <programs/_1password>
+        <programs/ai/claude>
+        <programs/discord>
+        <programs/ffmpeg>
+        <programs/ghostty>
+        <programs/imagemagick>
         <programs/rex>
       ];
 

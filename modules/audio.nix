@@ -1,5 +1,5 @@
 {
-  den.aspects.base = {
+  den.aspects.audio = {
     nixos =
       { pkgs, ... }:
       {

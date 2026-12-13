@@ -1,6 +1,6 @@
 { __findFile, ... }:
 {
-  den.aspects.base = {
+  programs._1password = {
     includes = [
       (<den/unfree> [
         "_1password"

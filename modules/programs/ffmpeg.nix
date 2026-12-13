@@ -1,5 +1,5 @@
 {
-  den.aspects.base = {
+  programs.ffmpeg = {
     homeManager =
       { pkgs, ... }:
       {

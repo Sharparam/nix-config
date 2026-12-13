@@ -19,8 +19,22 @@ in
   den.aspects."${username}".provides."${hostname}" = {
     includes = [
       den.aspects."sharparam@melina".provides.secrets
-      <programs/ente>
+
+      <fonts>
+
+      <ssh/home>
+
+      <dev>
+
+      <programs/_1password>
+      <programs/ai/claude>
+      <programs/ffmpeg>
+      <programs/ghostty>
+      <programs/imagemagick>
+      <programs/kde-connect>
       <programs/kitty>
+      <programs/signal>
+      <programs/telegram>
       <programs/zathura>
     ];
 

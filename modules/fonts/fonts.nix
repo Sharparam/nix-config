@@ -8,7 +8,7 @@ in
     inputs.nixpkgs.follows = lib.mkDefault "nixpkgs";
   };
 
-  den.aspects.base = {
+  den.aspects.fonts = {
     os =
       {
         pkgs,

@@ -14,24 +14,13 @@
 
       <catppuccin>
 
-      <ssh/home>
-
-      <dev>
-
-      <programs/ai/claude>
       <programs/ansible>
       <programs/btop>
-      # <programs/filen>
       <programs/glow>
       <programs/helix>
     ];
 
     provides.to-hosts = {
-      includes = [
-        <dev>
-        <programs/ai/claude>
-      ];
-
       darwin = {
         # TODO: Configure better? Without hardcoding username
         system.defaults.screencapture.location = "/Users/sharparam/Pictures/screenshots/";

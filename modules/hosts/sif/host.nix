@@ -13,22 +13,36 @@
   den.aspects.sif = {
     includes = [
       <base>
+      <audio>
+      <fonts>
+
+      <dev>
+
       <catppuccin>
       <boot/systemd-boot>
       <desktops/greetd>
-      # <desktops/niri>
       <desktops/noctalia-niri>
 
+      <programs/_1password>
       <programs/kde-connect>
     ];
     provides.to-users.includes = [
-      # <desktops/niri>
       <desktops/noctalia-niri>
+      <fonts>
 
+      <dev>
+
+      <ssh/home>
+
+      <programs/_1password>
       <programs/discord>
+      <programs/ffmpeg>
       <programs/firefox>
+      <programs/ghostty>
+      <programs/imagemagick>
       <programs/kde-connect>
       <programs/signal>
+      <programs/spotify>
       <programs/telegram>
     ];
     nixos = { pkgs, ... }: {

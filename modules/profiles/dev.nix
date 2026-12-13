@@ -3,7 +3,6 @@
   den.aspects.dev = {
     includes = [
       <programs/ast-grep>
-      <programs/atuin-desktop>
       <programs/codespelunker>
       <programs/emacs>
       # <programs/jetbrains-rider>
