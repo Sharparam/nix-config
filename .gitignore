@@ -1,3 +1,6 @@
+# We use tack now, so ignore standard flake.lock
+flake.lock
+
 result
 
 .direnv/

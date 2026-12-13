@@ -12,14 +12,11 @@ export NH_FLAKE := flake_path
 default:
     @{{ just_executable() }} --justfile {{ justfile() }} --list
 
-flake:
-    nix run '.#write-flake'
+update:
+    nix run '.#write-tack'
 
-lock: flake
-    nix flake lock
-
-update: flake
-    nix flake update
+lock:
+    nix run '.#write-lock'
 
 check:
     nix flake check
