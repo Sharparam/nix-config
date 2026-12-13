@@ -17,7 +17,6 @@
 
       <dev>
 
-      <catppuccin>
       <boot/systemd-boot>
       <networking/networkmanager>
       <desktops/greetd>

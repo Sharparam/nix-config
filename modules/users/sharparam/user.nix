@@ -12,8 +12,6 @@
 
       <base>
 
-      <catppuccin>
-
       <programs/ansible>
       <programs/btop>
       <programs/glow>
