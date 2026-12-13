@@ -42,6 +42,20 @@ in
         # https://nix-community.github.io/home-manager/usage/gpu-non-nixos.html#sec-usage-gpu-non-nixos
         targets.genericLinux.enable = true;
 
+        # Refresh KDE Plasma's application cache
+        home.activation.kbuildsycoca = lib.hm.dag.entryAfter [ "installPackages" "linkGeneration" ] ''
+          if [ -x /usr/bin/kbuildsycoca6 ]; then
+            run /usr/bin/kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+          fi
+        '';
+
+        home.activation.reloadDbus = lib.hm.dag.entryAfter [ "installPackages" "linkGeneration" ] ''
+          if [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v busctl >/dev/null; then
+            run busctl --user call org.freedesktop.DBus /org/freedesktop/DBus \
+              org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
+          fi
+        '';
+
         home.sessionVariables = sessionVariables;
         systemd.user.sessionVariables = sessionVariables;
 
