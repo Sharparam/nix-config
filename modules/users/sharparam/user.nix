@@ -1,4 +1,36 @@
-{ __findFile, ... }: {
+{
+  __findFile,
+  config,
+  lib,
+  ...
+}:
+let
+  inherit (lib) mkDefault;
+  username = "sharparam";
+  fullName = "Adam Hellberg";
+  email = "sharparam@sharparam.com";
+  keys = config.keys.sharparam;
+  _1passwordPublicKey = keys.ssh."1password";
+  gitSigningKey = "key::${_1passwordPublicKey}";
+  jjSigningKey = _1passwordPublicKey;
+  authorizedKeys = [ _1passwordPublicKey ];
+  profile = {
+    inherit fullName;
+    email = mkDefault email;
+    git.signingKey = gitSigningKey;
+    jujutsu.signingKey = jjSigningKey;
+    ssh = {
+      inherit authorizedKeys;
+      publicKey = _1passwordPublicKey;
+    };
+  };
+  profileSchema = { config, lib, ... }: { config = lib.mkIf (config.userName == username) profile; };
+in
+{
+  # Hack to set defaults for sharparam user on all hosts/homes
+  den.schema.user = profileSchema;
+  den.schema.home = profileSchema;
+
   den.aspects.sharparam = {
     includes = [
       <nix-allowed-user>
@@ -48,11 +80,11 @@
 
           file =
             let
-              profile = ../../../assets/sharparam/profile.png;
+              profilePicture = ../../../assets/sharparam/profile.png;
             in
             {
-              ".face".source = profile;
-              "pictures/profile.png".source = profile;
+              ".face".source = profilePicture;
+              "pictures/profile.png".source = profilePicture;
               "pictures/screenshots/.keep".text = "";
               "pictures/wallpapers/nix.png".source = "${wallpapers}/share/wallpapers/nix-black-4k.png";
               "repos/.keep".text = "";

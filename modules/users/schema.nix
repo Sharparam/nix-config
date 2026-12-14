@@ -1,13 +1,4 @@
-{ config, ... }:
 let
-  defaultFullName = "Adam Hellberg";
-  defaultEmail = "sharparam@sharparam.com";
-  _1PasswordPublicKey = config.keys.sharparam.ssh."1password";
-  defaultGitSigningKey = "key::${_1PasswordPublicKey}";
-  defaultJjSigningKey = _1PasswordPublicKey;
-  defaultAuthorizedKeys = [
-    _1PasswordPublicKey
-  ];
   schema =
     { lib, ... }:
     let
@@ -16,12 +7,12 @@ let
     {
       options = {
         fullName = mkOption {
-          type = types.str;
-          default = defaultFullName;
+          type = types.nullOr types.str;
+          default = null;
         };
         email = mkOption {
-          type = types.str;
-          default = defaultEmail;
+          type = types.nullOr types.str;
+          default = null;
         };
         git = mkOption {
           default = { };
@@ -29,7 +20,7 @@ let
             options = {
               signingKey = mkOption {
                 type = types.nullOr types.str;
-                default = defaultGitSigningKey;
+                default = null;
               };
             };
           };
@@ -40,7 +31,7 @@ let
             options = {
               signingKey = mkOption {
                 type = types.nullOr types.str;
-                default = defaultJjSigningKey;
+                default = null;
               };
             };
           };
@@ -50,12 +41,12 @@ let
           type = types.submodule {
             options = {
               publicKey = mkOption {
-                type = types.str;
-                default = _1PasswordPublicKey;
+                type = types.nullOr types.str;
+                default = null;
               };
               authorizedKeys = mkOption {
                 type = types.listOf types.str;
-                default = defaultAuthorizedKeys;
+                default = [ ];
               };
             };
           };

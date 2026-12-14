@@ -1,4 +1,6 @@
+{ lib, ... }:
 let
+  inherit (lib) mkIf;
   path = ".ssh/allowed_signers";
   text = email: key: ''
     sharparam@sharparam.com ${key}
@@ -16,7 +18,7 @@ in
         { }
       else
         {
-          homeManager = {
+          homeManager = mkIf (user.ssh.publicKey != null) {
             home.file.${path}.text = text user.email user.ssh.publicKey;
           };
         }
@@ -24,7 +26,7 @@ in
     (
       { home }:
       {
-        homeManager = {
+        homeManager = mkIf (home.ssh.publicKey != null) {
           home.file.${path}.text = text home.email home.ssh.publicKey;
         };
       }

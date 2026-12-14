@@ -1,8 +1,23 @@
-{ __findFile, lib, ... }:
+{
+  __findFile,
+  config,
+  lib,
+  ...
+}:
 let
   inherit (lib) mkDefault;
+  username = "deploy";
+  authorizedKeys = [ config.keys.sharparam.ssh."1password" ];
 in
 {
+  # Hack to set defaults for deploy user on all hosts
+  den.schema.user =
+    { config, lib, ... }:
+    lib.mkIf (config.userName == username) {
+      fullName = username;
+      ssh = { inherit authorizedKeys; };
+    };
+
   den.aspects.deploy = {
     includes = [
       <nix-allowed-user>
