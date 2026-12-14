@@ -1,5 +1,6 @@
 # https://nix.catppuccin.com/
 {
+  __findFile,
   inputs,
   lib,
   ...
@@ -17,7 +18,47 @@ in
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
+  # Core theme: the catppuccin modules plus flavor and accent. Part of base,
+  # since base modules (zsh, delta, vim, ...) read `config.catppuccin.flavor`.
+  den.aspects.base.includes = [ <catppuccin/theme> ];
+
+  den.aspects.catppuccin.provides.theme = {
+    nixos = {
+      imports = [ inputs.catppuccin.nixosModules.catppuccin ];
+
+      catppuccin = {
+        enable = mkDefault true;
+        autoEnable = mkDefault true;
+        accent = mkDefault accent;
+        flavor = mkDefault flavor;
+        cache.enable = mkDefault true;
+      };
+    };
+
+    homeManager = {
+      imports = [ inputs.catppuccin.homeModules.catppuccin ];
+
+      catppuccin = {
+        enable = mkDefault true;
+        autoEnable = mkDefault true;
+        accent = mkDefault accent;
+        flavor = mkDefault flavor;
+
+        cache.enable = mkDefault true;
+
+        nvim.enable = mkDefault false;
+
+        # We manage this manually to ensure correct load order
+        zsh-syntax-highlighting.enable = mkDefault false;
+      };
+    };
+  };
+
+  # Desktop parts: cursors, GTK and the greeter, on top of the theme. Includes
+  # the theme itself for users that don't get base (e.g. root).
   den.aspects.catppuccin = {
+    includes = [ <catppuccin/theme> ];
+
     nixos =
       { config, pkgs, ... }:
       let
@@ -27,22 +68,13 @@ in
         cursors-name = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
       in
       {
-        imports = [ inputs.catppuccin.nixosModules.catppuccin ];
-
         environment.systemPackages = [
           cursors-pkg
         ];
 
-        catppuccin = {
+        catppuccin.cursors = {
           enable = mkDefault true;
-          autoEnable = mkDefault true;
-          accent = mkDefault accent;
-          flavor = mkDefault flavor;
-          cache.enable = mkDefault true;
-          cursors = {
-            enable = mkDefault true;
-            accent = mkDefault "dark";
-          };
+          accent = mkDefault "dark";
         };
 
         services.displayManager.noctalia-greeter = {
@@ -54,29 +86,14 @@ in
       };
 
     homeManager =
-      { config, pkgs, ... }:
+      { pkgs, ... }:
       let
         inherit (pkgs.stdenv.hostPlatform) isDarwin;
       in
       {
-        imports = [ inputs.catppuccin.homeModules.catppuccin ];
-
-        catppuccin = {
-          enable = mkDefault true;
-          autoEnable = mkDefault true;
-          accent = mkDefault accent;
-          flavor = mkDefault flavor;
-
-          cache.enable = mkDefault true;
-
-          cursors = {
-            enable = mkDefault (!isDarwin);
-            accent = mkDefault "dark";
-          };
-          nvim.enable = mkDefault false;
-
-          # We manage this manually to ensure correct load order
-          zsh-syntax-highlighting.enable = mkDefault false;
+        catppuccin.cursors = {
+          enable = mkDefault (!isDarwin);
+          accent = mkDefault "dark";
         };
 
         gtk.enable = mkDefault (!isDarwin);
