@@ -10,52 +10,49 @@ let
   # latte, frappe, macchiato, mocha
   flavor = "frappe";
   accent = "mauve";
-
+in
+{
   flake-file.inputs.catppuccin = {
     url = "github:catppuccin/nix";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  osAspect =
-    { host }:
-    {
-      nixos =
-        { config, pkgs, ... }:
-        let
-          inherit (config) catppuccin;
-          inherit (catppuccin) cursors;
-          cursors-pkg = pkgs.catppuccin-cursors."${catppuccin.flavor}${lib.toSentenceCase cursors.accent}";
-          cursors-name = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
-        in
-        {
-          imports = [ inputs.catppuccin.nixosModules.catppuccin ];
+  den.aspects.catppuccin = {
+    nixos =
+      { config, pkgs, ... }:
+      let
+        inherit (config) catppuccin;
+        inherit (catppuccin) cursors;
+        cursors-pkg = pkgs.catppuccin-cursors."${catppuccin.flavor}${lib.toSentenceCase cursors.accent}";
+        cursors-name = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
+      in
+      {
+        imports = [ inputs.catppuccin.nixosModules.catppuccin ];
 
-          environment.systemPackages = [
-            cursors-pkg
-          ];
+        environment.systemPackages = [
+          cursors-pkg
+        ];
 
-          catppuccin = {
+        catppuccin = {
+          enable = mkDefault true;
+          autoEnable = mkDefault true;
+          accent = mkDefault accent;
+          flavor = mkDefault flavor;
+          cache.enable = mkDefault true;
+          cursors = {
             enable = mkDefault true;
-            autoEnable = mkDefault true;
-            accent = mkDefault accent;
-            flavor = mkDefault flavor;
-            cache.enable = mkDefault true;
-            cursors = {
-              enable = mkDefault true;
-              accent = mkDefault "dark";
-            };
-          };
-
-          services.displayManager.noctalia-greeter = {
-            cursorTheme = {
-              package = cursors-pkg;
-              name = cursors-name;
-            };
+            accent = mkDefault "dark";
           };
         };
-    };
 
-  hmAspect = {
+        services.displayManager.noctalia-greeter = {
+          cursorTheme = {
+            package = cursors-pkg;
+            name = cursors-name;
+          };
+        };
+      };
+
     homeManager =
       { config, pkgs, ... }:
       let
@@ -98,12 +95,4 @@ let
         };
       };
   };
-in
-{
-  inherit flake-file;
-
-  den.aspects.catppuccin.includes = [
-    osAspect
-    hmAspect
-  ];
 }
