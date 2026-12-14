@@ -22,8 +22,13 @@
           gCe = "${git} mergetool (gCl)";
           gCO = "gCo (gCl)";
           gCT = "gCt (gCl)";
-          gpA = "${git} push --all; ${git} push --tags";
         };
+
+        # More "advanced" features like multiple chained commands cannot
+        # be done with aliases in nushell
+        programs.nushell.extraConfig = ''
+          def gpA [] { ${git} push --all; ${git} push --tags }
+        '';
 
         home.shellAliases =
           let
@@ -98,7 +103,7 @@
             gdm = "${git} ls-files --modified";
             gdu = "${git} ls-files --other --exclude-standard";
             gdk = "${git} ls-files --killed";
-            gdi = "${git} status --porcelain --short --ignored | sed -n \"s/^!! //p\"";
+            gdi = "${git} ls-files --others --ignored --exclude-standard --directory";
 
             ## Difftool (dt)
             gdt = "${git} difftool";
