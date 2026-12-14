@@ -45,7 +45,6 @@ in
       (<den/user-shell> "zsh")
 
       <sharparam/gpg>
-      <sharparam/secrets>
 
       <base>
 

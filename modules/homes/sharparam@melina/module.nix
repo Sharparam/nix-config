@@ -19,6 +19,7 @@ in
   den.aspects."${username}".provides."${hostname}" = {
     includes = [
       den.aspects."sharparam@melina".provides.secrets
+      den.aspects.${username}.provides.secrets
 
       <desktop>
 
