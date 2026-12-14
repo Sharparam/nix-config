@@ -8,50 +8,55 @@ let
   defaultAuthorizedKeys = [
     _1PasswordPublicKey
   ];
-  userHomeOptions =
-    lib:
+  schema =
+    { lib, ... }:
     let
       inherit (lib) mkOption types;
     in
     {
-      fullName = mkOption {
-        type = types.str;
-        default = defaultFullName;
-      };
-      email = mkOption {
-        type = types.str;
-        default = defaultEmail;
-      };
-      git = mkOption {
-        type = types.submodule {
-          options = {
-            signingKey = mkOption {
-              type = types.nullOr types.str;
-              default = defaultGitSigningKey;
+      options = {
+        fullName = mkOption {
+          type = types.str;
+          default = defaultFullName;
+        };
+        email = mkOption {
+          type = types.str;
+          default = defaultEmail;
+        };
+        git = mkOption {
+          default = { };
+          type = types.submodule {
+            options = {
+              signingKey = mkOption {
+                type = types.nullOr types.str;
+                default = defaultGitSigningKey;
+              };
             };
           };
         };
-      };
-      jujutsu = mkOption {
-        type = types.submodule {
-          options = {
-            signingKey = mkOption {
-              type = types.nullOr types.str;
-              default = defaultJjSigningKey;
+        jujutsu = mkOption {
+          default = { };
+          type = types.submodule {
+            options = {
+              signingKey = mkOption {
+                type = types.nullOr types.str;
+                default = defaultJjSigningKey;
+              };
             };
           };
         };
-      };
-      ssh = mkOption {
-        type = types.submodule {
-          options = {
-            publicKey = mkOption {
-              type = types.str;
-              default = _1PasswordPublicKey;
-            };
-            authorizedKeys = mkOption {
-              type = types.listOf types.str;
-              default = defaultAuthorizedKeys;
+        ssh = mkOption {
+          default = { };
+          type = types.submodule {
+            options = {
+              publicKey = mkOption {
+                type = types.str;
+                default = _1PasswordPublicKey;
+              };
+              authorizedKeys = mkOption {
+                type = types.listOf types.str;
+                default = defaultAuthorizedKeys;
+              };
             };
           };
         };
@@ -59,45 +64,6 @@ let
     };
 in
 {
-  den.schema.user =
-    { lib, ... }:
-    {
-      options = userHomeOptions lib;
-
-      config =
-        let
-          inherit (lib) mkDefault;
-        in
-        {
-          fullName = mkDefault defaultFullName;
-          email = mkDefault defaultEmail;
-          git.signingKey = mkDefault defaultGitSigningKey;
-          jujutsu.signingKey = mkDefault defaultJjSigningKey;
-          ssh = {
-            publicKey = mkDefault _1PasswordPublicKey;
-            authorizedKeys = mkDefault defaultAuthorizedKeys;
-          };
-        };
-    };
-
-  den.schema.home =
-    { lib, ... }:
-    {
-      options = userHomeOptions lib;
-
-      config =
-        let
-          inherit (lib) mkDefault;
-        in
-        {
-          fullName = mkDefault defaultFullName;
-          email = mkDefault defaultEmail;
-          git.signingKey = mkDefault defaultGitSigningKey;
-          jujutsu.signingKey = mkDefault defaultJjSigningKey;
-          ssh = {
-            publicKey = mkDefault _1PasswordPublicKey;
-            authorizedKeys = mkDefault defaultAuthorizedKeys;
-          };
-        };
-    };
+  den.schema.user = schema;
+  den.schema.home = schema;
 }
