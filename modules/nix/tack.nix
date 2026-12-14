@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
 let
   substituters = [
     "https://cache.manic.systems"
@@ -37,6 +37,31 @@ in
       systems = "systems";
     };
   };
+
+  perSystem =
+    { pkgs, ... }:
+    {
+      checks.tack-pins =
+        pkgs.runCommand "check-tack-pins"
+          {
+            writeTack = config.flake-file.apps.write-tack pkgs;
+            committed = ../../.tack/pins.toml;
+            nativeBuildInputs = [ pkgs.diffutils ];
+            preferLocalBuild = true;
+          }
+          ''
+            generated=$(grep -o '/nix/store/[^ ]*-pins\.toml' "$writeTack/bin/write-tack" | head -n1)
+            if [ -z "$generated" ]; then
+              echo "could not find the generated pins.toml in write-tack" >&2
+              exit 1
+            fi
+            if ! diff -u "$committed" "$generated"; then
+              echo ".tack/pins.toml is out of date; run \`just update\`" >&2
+              exit 1
+            fi
+            touch $out
+          '';
+    };
 
   den.default =
     let
