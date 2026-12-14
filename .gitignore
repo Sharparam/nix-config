@@ -6,8 +6,12 @@ result
 .direnv/
 
 # Ignore private keys
+ssh_host_dsa_key
+ssh_host_ecdsa_key
 ssh_host_rsa_key
 ssh_host_ed25519_key
+id_dsa
+id_ecdsa
 id_rsa
 id_ed25519
 age_host_identity
