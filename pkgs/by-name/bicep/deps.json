@@ -6,13 +6,13 @@
   },
   {
     "pname": "Azure.Bicep.Types",
-    "version": "0.6.50",
-    "hash": "sha256-TtpQ4LW/CEb5oaexXbmxtg+vX1XTpqQIJw6jLUt3ygM="
+    "version": "0.6.129",
+    "hash": "sha256-V32hZ7GIO8+B+vPf7g+OPrPIKqW15wa0SmOwB3TlIxw="
   },
   {
     "pname": "Azure.Bicep.Types.Az",
-    "version": "0.2.896",
-    "hash": "sha256-OpbXg2AyUOpXvO68ueIhwHr3GTplDAsj2kaFOAn8ZOM="
+    "version": "0.2.911",
+    "hash": "sha256-NjJcEtGboULkyuwbDqbzPG9/V8e+h0L030X88G7v1Sc="
   },
   {
     "pname": "Azure.Bicep.Types.K8s",
@@ -171,8 +171,8 @@
   },
   {
     "pname": "Grpc.Tools",
-    "version": "2.82.0",
-    "hash": "sha256-5yYsikQ12205O5Gd5LoUELbO0xhm35joNFb5Accygz4="
+    "version": "2.83.0",
+    "hash": "sha256-yvakvrmuQYZSUN4KxDN5odP4XL3h+1qg/Jhzjq5HyuU="
   },
   {
     "pname": "Humanizer.Core",
@@ -771,8 +771,8 @@
   },
   {
     "pname": "OrasProject.Oras",
-    "version": "0.6.0",
-    "hash": "sha256-DeNQciyxtSncwarO1FtLZUYy/55IJ5kx//MqON8UOC0="
+    "version": "0.7.0",
+    "hash": "sha256-xTdE5qtgID6sSvxH+xNaIbsStXTs1vPRFO6+qodXUuQ="
   },
   {
     "pname": "RichardSzalay.MockHttp",
@@ -833,6 +833,11 @@
     "pname": "Sarif.Sdk",
     "version": "5.4.3",
     "hash": "sha256-2BzddiajgrBD7fgGd2Y5G/IkWyvMGSGx5hdj0k4pLW4="
+  },
+  {
+    "pname": "Scriban",
+    "version": "7.2.6",
+    "hash": "sha256-HpDJGu+9Wj5f3IrF6GL5Xk5HDKAh+NphwmkkAGwDrF8="
   },
   {
     "pname": "Semver",
@@ -896,8 +901,8 @@
   },
   {
     "pname": "System.CommandLine",
-    "version": "2.0.9",
-    "hash": "sha256-3v9Man1oj9kOhDwm1+9VWseFEL5Zkrtzcw9WuKt2vwE="
+    "version": "2.0.11",
+    "hash": "sha256-SJ8q/PVeR3pwEb5/Xh7hgq6VWzA/OWx27ULt5qwaOEw="
   },
   {
     "pname": "System.ComponentModel.Composition",
@@ -1121,8 +1126,8 @@
   },
   {
     "pname": "TestableIO.System.IO.Abstractions.TestingHelpers",
-    "version": "22.0.15",
-    "hash": "sha256-xEmfPBCtVVLc7K494cUuPXIYbUc/GPQlFC7UkDXP2jM="
+    "version": "22.1.1",
+    "hash": "sha256-tCAMji9DqF+kbA+ArJn6Lsux2bpvQwBI+d2MvzNVQn4="
   },
   {
     "pname": "TestableIO.System.IO.Abstractions.Wrappers",
@@ -1133,10 +1138,5 @@
     "pname": "Testably.Abstractions.FileSystem.Interface",
     "version": "10.1.0",
     "hash": "sha256-zS5HAJ+iZbjsiiqPE0+M+0PMGxOH1Bsmm3vdNSKoYPU="
-  },
-  {
-    "pname": "Testably.Abstractions.FileSystem.Interface",
-    "version": "9.0.0",
-    "hash": "sha256-6JW+qDtqQT9StP4oTR7uO0NnmVc2xcjSZ6ds2H71wtg="
   }
 ]
