@@ -56,6 +56,18 @@ in
           fi
         '';
 
+        # Claude Desktop (`claude-desktop` from AUR) registers its global shortcut
+        # through the `GlobalShortcuts` portal, but on relaunch it sees the shortcut
+        # already listed and skips `BindShortcuts`, so KDE leaves it inactive and
+        # the key does nothing.
+        home.packages = [
+          (pkgs.writeShellScriptBin "claude-desktop" ''
+            /usr/bin/qdbus6 org.kde.kglobalaccel /component/com_anthropic_Claude \
+              org.kde.kglobalaccel.Component.cleanUp >/dev/null 2>&1 || true
+            exec /usr/bin/claude-desktop "$@"
+          '')
+        ];
+
         home.sessionVariables = sessionVariables;
         systemd.user.sessionVariables = sessionVariables;
 
