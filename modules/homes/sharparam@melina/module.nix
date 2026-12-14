@@ -72,7 +72,10 @@ in
         catppuccin.flavor = "macchiato";
 
         gtk.enable = false;
-        home.pointerCursor.gtk.enable = false;
+        home.pointerCursor = {
+          size = 24;
+          gtk.enable = false;
+        };
 
         programs = {
           bash.package = null;
