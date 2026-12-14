@@ -16,10 +16,10 @@ in
 
         sops = {
           age = {
-            sshKeyPaths = mkDefault [
-              "/etc/ssh/ssh_host_ed25519_key"
-            ];
+            keyFile = mkDefault "/var/lib/sops-nix/keys.txt";
+            sshKeyPaths = [ ];
           };
+          gnupg.sshKeyPaths = [ ];
 
           defaultSopsFile = ./secrets.yaml;
           validateSopsFiles = true;
