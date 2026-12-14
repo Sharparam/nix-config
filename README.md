@@ -8,6 +8,8 @@
 
 [![MPL-2.0 License][mpl-2.0-badge]][mpl-2.0]
 
+[![Cache status][cache-badge]][cache-workflow]
+
 My Nix config/dotfiles.
 
 ## Setup
@@ -65,6 +67,8 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 [sharparam]: https://sharparam.com
 [mpl-2.0]: https://mozilla.org/MPL/2.0/
 [mpl-2.0-badge]: https://img.shields.io/badge/License-MPL--2.0-darkgreen.svg?style=for-the-badge
+[cache-workflow]: https://github.com/Sharparam/nix-config/actions/workflows/cache.yml
+[cache-badge]: https://img.shields.io/github/actions/workflow/status/Sharparam/nix-config/cache.yml?branch=main&style=for-the-badge&label=cache
 [den]: https://den.oeiuwq.com/
 [dendritic]: https://github.com/mightyiam/dendritic
 [snowfall-lib]: https://snowfall.org/guides/lib/quickstart/
