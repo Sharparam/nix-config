@@ -13,10 +13,19 @@
       <server>
     ];
 
-    nixos = {
+    nixos = { config, ... }: {
       networking = {
         hostName = "solaire";
         domain = "sharparam.net";
+      };
+
+      users = {
+        mutableUsers = false;
+        users = {
+          sharparam = {
+            hashedPasswordFile = config.sops.secrets."users/sharparam/hashed-password".path;
+          };
+        };
       };
 
       # This value determines the NixOS release from which the default
