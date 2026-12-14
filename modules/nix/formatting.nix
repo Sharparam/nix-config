@@ -90,6 +90,7 @@
 
             # Age
             "*.age"
+            "*/age_host_recipient"
 
             # GPG/PGP
             "*.asc"
