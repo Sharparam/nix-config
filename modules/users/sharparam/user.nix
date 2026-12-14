@@ -13,7 +13,12 @@ let
   _1passwordPublicKey = keys.ssh."1password";
   gitSigningKey = "key::${_1passwordPublicKey}";
   jjSigningKey = _1passwordPublicKey;
-  authorizedKeys = [ _1passwordPublicKey ];
+  authorizedKeys = [
+    _1passwordPublicKey
+    keys.ssh.yubikey-5nfc-main
+    keys.ssh.yubikey-5nfc-backup
+    keys.ssh.yubikey-5cnfc-main
+  ];
   profile = {
     inherit fullName;
     email = mkDefault email;

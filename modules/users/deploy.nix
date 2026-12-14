@@ -7,7 +7,14 @@
 let
   inherit (lib) mkDefault;
   username = "deploy";
-  authorizedKeys = [ config.keys.sharparam.ssh."1password" ];
+  authorizedKeys = builtins.attrValues {
+    inherit (config.keys.sharparam.ssh)
+      "1password"
+      yubikey-5nfc-main
+      yubikey-5nfc-backup
+      yubikey-5cnfc-main
+      ;
+  };
 in
 {
   # Hack to set defaults for deploy user on all hosts

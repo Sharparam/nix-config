@@ -3,6 +3,10 @@
   keys.sharparam = {
     ssh = {
       "1password" = lib.fileContents ./keys/1password.pub;
+      yubikey-5nfc-main = lib.fileContents ./keys/yubikey_5nfc_main.pub;
+      yubikey-5nfc-backup = lib.fileContents ./keys/yubikey_5nfc_backup.pub;
+      yubikey-5cnfc-main = lib.fileContents ./keys/yubikey_5cnfc_main.pub;
+      yubikey-gpg = lib.fileContents ./keys/yubikey_gpg.pub;
     };
 
     gpg = {
