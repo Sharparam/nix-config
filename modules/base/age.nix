@@ -3,6 +3,7 @@ let
     pkgs:
     builtins.attrValues {
       inherit (pkgs)
+        age # To get access to age-plugin-tagpq
         rage
         age-plugin-yubikey
         ;
