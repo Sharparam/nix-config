@@ -5,6 +5,7 @@
     "darwin": "github:nix-darwin/nix-darwin",
     "den": "github:vic/den/v0.20.0",
     "direnv-instant": "github:Mic92/direnv-instant",
+    "disko": "github:nix-community/disko",
     "emacs-overlay": "github:nix-community/emacs-overlay",
     "flake-file": "github:denful/flake-file",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -75,6 +76,15 @@
     "rev": "ff0abd82a56c116c11e1b06e6064ac1df3a673f8",
     "narHash": "sha256-HsTja5jzl1SkEKfqIkVJvqJwVLOHR1ItbIO4CTGLbhw=",
     "lastModified": 1796886408,
+    "public": true
+  },
+  "disko": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "disko",
+    "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+    "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
+    "lastModified": 1797255597,
     "public": true
   },
   "emacs-overlay": {
