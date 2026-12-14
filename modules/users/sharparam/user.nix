@@ -19,6 +19,10 @@
     ];
 
     provides.to-hosts = {
+      nixos = {
+        services.openssh.settings.AllowUsers = [ "sharparam" ];
+      };
+
       darwin = {
         # TODO: Configure better? Without hardcoding username
         system.defaults.screencapture.location = "/Users/sharparam/Pictures/screenshots/";
