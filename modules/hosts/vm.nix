@@ -36,6 +36,10 @@
       };
 
     provides.to-users = {
+      includes = [
+        <catppuccin>
+      ];
+
       homeManager = {
         programs.radicle.enable = false;
         services.radicle.node.enable = false;
