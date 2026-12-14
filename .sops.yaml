@@ -60,3 +60,12 @@ creation_rules:
           - *yk_backup_age
           - *yk_5c_main_age
           - *sharparam-NINETECH-617128
+  - path_regex: ^modules/base/age/secrets.(ya?ml|json|env|ini)$
+    key_groups:
+      - age:
+          - *yk_main_age
+          - *yk_backup_age
+          - *yk_5c_main_age
+          - *sharparam-melina
+          - *sharparam-sif
+          - *sharparam-NINETECH-617128
