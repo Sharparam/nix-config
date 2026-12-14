@@ -9,6 +9,9 @@ in
       <nix-trusted-user>
       <den/define-user>
       (<den/user-shell> "zsh")
+
+      # Keys come from the user's `ssh.authorizedKeys` (see users/schema.nix).
+      <ssh/authorized-keys>
     ];
 
     user = {

@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ __findFile, lib, ... }:
 let
   authKeysModule = authorizedKeys: {
     homeManager =
@@ -29,17 +29,31 @@ let
       };
   };
 
+  # On real hosts the OS owns authorized_keys: NixOS and nix-darwin write them
+  # outside the home directory (e.g. /etc/ssh/authorized_keys.d/<user>), so
+  # they work before Home Manager activates, for users without Home Manager,
+  # and for `pam_ssh_agent_auth`, which ignores files the user can write to.
+  #
   # A standalone `user@host` home also binds host/user (den >= 0.19), but its
   # user is a synthetic record without our schema fields. Only real hosts have
   # a class; standalone homes are handled by `home` below.
-  userHome = { host, user }: if host ? class then authKeysModule user.ssh.authorizedKeys else { };
+  userHost =
+    { host, user }:
+    if host ? class then { user.openssh.authorizedKeys.keys = user.ssh.authorizedKeys; } else { };
+
+  # Standalone homes (non-NixOS machines) have no OS module to do it for them.
   home = { home }: authKeysModule home.ssh.authorizedKeys;
 in
 {
   den.aspects.ssh = {
-    includes = [
-      userHome
+    # Usable on its own by users that don't get <base>, e.g. `deploy`.
+    provides.authorized-keys.includes = [
+      userHost
       home
+    ];
+
+    includes = [
+      <ssh/authorized-keys>
     ];
 
     nixos = {
