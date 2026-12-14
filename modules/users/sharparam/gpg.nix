@@ -1,5 +1,6 @@
+{ config, ... }:
 let
-  keyId = "C58C41E27B00AD04";
+  key = config.keys.sharparam.gpg.sharparam;
 in
 {
   den.aspects.sharparam.provides.gpg = {
@@ -7,13 +8,13 @@ in
       programs.gpg = {
         publicKeys = [
           {
-            source = ./sharparam.asc;
+            source = key.file;
             trust = "ultimate";
           }
         ];
         settings =
           let
-            prefixed = "0x${keyId}";
+            prefixed = "0x${key.keyId}";
           in
           {
             default-key = prefixed;

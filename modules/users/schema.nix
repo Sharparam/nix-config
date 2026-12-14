@@ -1,7 +1,8 @@
+{ config, ... }:
 let
   defaultFullName = "Adam Hellberg";
   defaultEmail = "sharparam@sharparam.com";
-  _1PasswordPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAZcQxmr5ZfF/d0YqEZfhr0ZjuHUjxKBf7YgVjYqS+gE";
+  _1PasswordPublicKey = config.keys.sharparam.ssh."1password";
   defaultGitSigningKey = "key::${_1PasswordPublicKey}";
   defaultJjSigningKey = _1PasswordPublicKey;
   defaultAuthorizedKeys = [
