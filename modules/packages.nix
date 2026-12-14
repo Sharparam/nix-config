@@ -21,6 +21,7 @@
       };
 
       pkgsDirectory = ../pkgs/by-name;
+      pkgsFilterByPlatforms = true;
     };
 
   flake.overlays.default = _final: prev: {
