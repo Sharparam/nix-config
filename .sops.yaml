@@ -24,6 +24,7 @@ creation_rules:
           - *sharparam-sif
           - *NINETECH-617128
           - *sharparam-NINETECH-617128
+          - *solaire
   - path_regex: ^modules/users/sharparam/secrets.(ya?ml|json|env|ini)$
     key_groups:
       - age:
