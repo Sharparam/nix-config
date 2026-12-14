@@ -23,10 +23,6 @@ in
 
           defaultSopsFile = ./secrets.yaml;
           validateSopsFiles = true;
-
-          secrets = {
-            hello = { };
-          };
         };
       };
 
@@ -55,7 +51,6 @@ in
           validateSopsFiles = true;
 
           secrets = {
-            hello = { };
             ssh-host-siegward = {
               path = "${config.home.homeDirectory}/.ssh/config.d/10-siegward";
             };
