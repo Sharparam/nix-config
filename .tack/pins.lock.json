@@ -14,7 +14,7 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
-    "nixpkgs-stable": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst",
+    "nixpkgs-stable": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "nur": "github:nix-community/NUR",
     "nvf": "github:NotAShelf/nvf",
     "paneru": "github:karinushka/paneru",
@@ -166,27 +166,27 @@
   },
   "nixpkgs-stable": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15885.d80303f81960/nixexprs.tar.zst?lastModified=1796961681&rev=d80303f81960ce9fb2a936d5346dc2d84b847b6f",
-    "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
-    "narHash": "sha256-II7rloIL0khsQcH7Sym6bA0BwzdWmdboUrTLPbq8pxM=",
-    "lastModified": 1796961681
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst?lastModified=1797089183&rev=ff8c1669a92f2e940794464130164ea73ed8c9a6",
+    "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+    "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
+    "lastModified": 1797089183
   },
   "nur": {
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "33bc69d22af1cf90474e6029d48ddc01349a0660",
-    "narHash": "sha256-9GU2NHvm/8XzecUrwN8l/QJAn5sxH/MI72kAmlQNXL8=",
-    "lastModified": 1797185773,
+    "rev": "a548121ef183f3f96c71a0a04ead9259ca9f33bd",
+    "narHash": "sha256-oWkYb9Dd1SMZM4dhVH0r0jm3cOEdlr0uptCvWV+KOC4=",
+    "lastModified": 1797210051,
     "public": true
   },
   "nvf": {
     "type": "github",
     "owner": "NotAShelf",
     "repo": "nvf",
-    "rev": "d12579292f2e25b0ba79a6eba3affb2908f27452",
-    "narHash": "sha256-Y99rNhgGBN58JDW/8FNzTKUqvN5pKpHbyJQJMyA3f1Y=",
-    "lastModified": 1796960008,
+    "rev": "fc1f3024469d5e476c5f7662c93909d6af794e98",
+    "narHash": "sha256-K4VAJDNUGEFtqrarN0vYoBKJU9Fp058j7nW5qVMdzrY=",
+    "lastModified": 1797187981,
     "public": true
   },
   "paneru": {
