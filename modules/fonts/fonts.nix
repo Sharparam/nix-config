@@ -122,7 +122,7 @@ in
           lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             mkdir -p "$HOME/.config/fontconfig/conf.d"
             run rm $VERBOSE_ARG --force "${dummyPath}"
-            run cp $VERBOSE_ARG ${builtins.toPath ./00-dummy.conf} "${dummyPath}"
+            run cp $VERBOSE_ARG ${./00-dummy.conf} "${dummyPath}"
             run chmod $VERBOSE_ARG 644 "${dummyPath}"
           '';
       };
