@@ -45,5 +45,23 @@ in
         "wheel"
       ];
     };
+
+    provides.to-hosts = {
+      nixos = {
+        # deploy only exists to deploy, and can only log in with an SSH key:
+        # let it sudo without a password so deploys don't need agent forwarding.
+        security.sudo.extraRules = [
+          {
+            users = [ username ];
+            commands = [
+              {
+                command = "ALL";
+                options = [ "NOPASSWD" ];
+              }
+            ];
+          }
+        ];
+      };
+    };
   };
 }
