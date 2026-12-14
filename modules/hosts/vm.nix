@@ -23,7 +23,11 @@
           pkgs.dconf
         ];
         boot.loader.grub.enable = false;
-        fileSystems."/".device = "/dev/fake";
+        # Placeholder to make `nix flake check` pass
+        fileSystems."/" = {
+          device = "/dev/fake";
+          fsType = "ext4";
+        };
 
         users.users.root.initialPassword = "root";
         users.users.sharparam.initialPassword = "sharparam";
