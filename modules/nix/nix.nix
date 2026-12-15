@@ -6,6 +6,7 @@ let
         alejandra
         cachix
         deadnix
+        dix
         nil
         nix-diff
         nix-health
@@ -16,6 +17,7 @@ let
         nixpkgs-review
         nurl
         nvd
+        rom
         statix
         ;
     };
