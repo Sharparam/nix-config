@@ -12,17 +12,17 @@ export NH_FLAKE := flake_path
 default:
     @{{ just_executable() }} --justfile {{ justfile() }} --list
 
-update:
-    rom run '.#write-tack'
+update *args:
+    rom run '.#write-tack' {{ args }}
 
-lock:
-    rom run '.#write-lock'
+lock *args:
+    rom run '.#write-lock' {{ args }}
 
-check:
-    rom flake check
+check *args:
+    rom flake check {{ args }}
 
-format:
-    rom fmt
+format *args:
+    rom fmt {{ args }}
 
 build *args:
     nh {{ nh_sub }} build {{ args }}
