@@ -13,16 +13,16 @@ default:
     @{{ just_executable() }} --justfile {{ justfile() }} --list
 
 update:
-    nix run '.#write-tack'
+    rom run '.#write-tack'
 
 lock:
-    nix run '.#write-lock'
+    rom run '.#write-lock'
 
 check:
-    nix flake check
+    rom flake check
 
 format:
-    nix fmt
+    rom fmt
 
 build *args:
     nh {{ nh_sub }} build {{ args }}

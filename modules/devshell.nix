@@ -10,6 +10,7 @@
             nh
             oxfmt
             oxlint
+            rom
             ;
 
           tack = config.flake-file.tack.package pkgs;
