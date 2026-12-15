@@ -35,6 +35,13 @@ in
       {
         environment.systemPackages = [ pkgs.nh ];
 
+        # nix-darwin has no system-level nh clean, and the home-manager one
+        # can't prune the root-owned system profile, so let nix.gc do it.
+        # Stale generations keep old store paths alive; with
+        # auto-optimise-store these can be hardlinks of current binaries,
+        # which makes TCC resolve e.g. skhd to an ungranted path.
+        nix.gc.options = lib.mkDefault "--delete-older-than ${keepAge}";
+
         environment.variables = {
           NH_FLAKE = lib.mkDefault "/Users/sharparam/repos/github.com/Sharparam/nix-config?submodules=1";
         };
