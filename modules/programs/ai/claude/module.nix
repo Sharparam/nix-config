@@ -34,6 +34,8 @@ in
             homeManager.nixpkgs.overlays = [ overlay ];
           }
         )
+
+        <programs/ai/ax>
       ];
 
       os = {

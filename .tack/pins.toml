@@ -56,6 +56,10 @@ url = "github:denful/import-tree"
 url = "github:Sharparam/Iosevka/v1.0.1"
 follows = { nixpkgs = "nixpkgs" }
 
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+exclude_follow = ["nixpkgs"]
+
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
 follows = { nixpkgs = "nixpkgs" }
