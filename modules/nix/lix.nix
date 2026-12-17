@@ -1,6 +1,19 @@
 { lib, ... }:
 let
   latest = pkgs: pkgs.lixPackageSets.lix_2_96;
+
+  withCppNixPipeOperators =
+    pkgs: pkg: exe:
+    pkgs.symlinkJoin {
+      inherit (pkg) pname version meta;
+      paths = [ pkg ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram "$out/bin/${exe}" \
+          --suffix NIX_CONFIG $'\n' 'extra-experimental-features = pipe-operators'
+      '';
+    };
+
   overlay = final: prev: {
     inherit (latest prev)
       # https://git.lix.systems/lix-project/lix/issues/980
@@ -17,8 +30,8 @@ let
       colmena
       ;
 
-    # TODO: Fix to use Lix stuff
-    # nixd = prev.nixd;
+    # No Lix build of nixd exists: https://github.com/nix-community/nixd/issues/704
+    nixd = withCppNixPipeOperators prev prev.nixd "nixd";
 
     comma = prev.comma.override {
       nix = (latest final).lix;
@@ -26,7 +39,7 @@ let
 
     # cachix and devenv require CppNix for some reason
     # cachix = prev.cachix;
-    # devenv = prev.devenv;
+    devenv = withCppNixPipeOperators prev (prev.devenv.override { nixd = prev.nixd; }) "devenv";
 
     # Still can't disable CppNix entirely :(
     # nixVersions = throw "CppNix bad, use Lix instead";
