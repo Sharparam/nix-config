@@ -60,7 +60,8 @@ in
               "nix-command"
               "flakes"
               # Lix names it singular while CppNix names it plural, for some asinine reason
-              "pipe-operator"
+              "pipe-operator" # Lix
+              "pipe-operators" # CppNix
             ];
             http-connections = 50;
             log-lines = 50;
