@@ -11,6 +11,7 @@ let
     <programs/ghostty>
     <programs/imagemagick>
     <programs/kde-connect>
+    <programs/music-assistant-desktop>
     <programs/signal>
     <programs/spotify>
     <programs/tailscale>
