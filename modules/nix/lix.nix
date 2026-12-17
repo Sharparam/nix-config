@@ -15,18 +15,17 @@ let
     };
 
   overlay = final: prev: {
-    inherit (latest prev)
-      # https://git.lix.systems/lix-project/lix/issues/980
-      # nixpkgs-review
-      # nix-direnv
+    inherit (latest final)
+      nixpkgs-review
+      nix-direnv
       nix-du
       nix-eval-jobs
       nix-fast-build
       nix-init
       nix-update
       nixos-anywhere
-      # nil
-      # nurl
+      nil
+      nurl
       colmena
       ;
 
@@ -43,12 +42,35 @@ let
 
     # Still can't disable CppNix entirely :(
     # nixVersions = throw "CppNix bad, use Lix instead";
-    lixPackageSets = prev.lixPackageSets.extend (
-      finalSet: prevSet: {
-        lix_2_95 = throw "Upgrade to Lix 2.96 or newer";
-        latest = throw "`latest` is outdated, use `lix_2_96` explicitly";
-      }
-    );
+
+    # The Lix package set takes the packages it rebuilds against Lix from the
+    # final package set. Overlaying them with the Lix versions then makes them
+    # depend on themselves (infinite recursion), so build them from `prev`.
+    # https://git.lix.systems/lix-project/lix/issues/980
+    lixPackageSets =
+      (prev.lixPackageSets.override {
+        inherit (prev)
+          colmena
+          nil
+          nix-direnv
+          nix-du
+          nix-fast-build
+          nix-init
+          nix-serve-ng
+          nix-update
+          nixos-anywhere
+          nixos-rebuild-ng
+          nixpkgs-review
+          nixpkgs-reviewFull
+          nurl
+          ;
+      }).extend
+        (
+          finalSet: prevSet: {
+            lix_2_95 = throw "Upgrade to Lix 2.96 or newer";
+            latest = throw "`latest` is outdated, use `lix_2_96` explicitly";
+          }
+        );
   };
 
   subs = {
