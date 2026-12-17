@@ -38,7 +38,7 @@ let
 
     # cachix and devenv require CppNix for some reason
     # cachix = prev.cachix;
-    devenv = withCppNixPipeOperators prev (prev.devenv.override { nixd = prev.nixd; }) "devenv";
+    devenv = withCppNixPipeOperators prev (prev.devenv.override { inherit (prev) nixd; }) "devenv";
 
     # Still can't disable CppNix entirely :(
     # nixVersions = throw "CppNix bad, use Lix instead";
