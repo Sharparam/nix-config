@@ -11,6 +11,8 @@
     includes = [
       <base>
       <server>
+
+      <services/slack-music-status-updater>
     ];
 
     nixos = { config, ... }: {
@@ -26,6 +28,11 @@
             hashedPasswordFile = config.sops.secrets."users/sharparam/hashed-password".path;
           };
         };
+      };
+
+      sops.secrets = {
+        "slack-music-status/slack/token".sopsFile = ./secrets.yaml;
+        "slack-music-status/slack/cookie".sopsFile = ./secrets.yaml;
       };
 
       # This value determines the NixOS release from which the default
