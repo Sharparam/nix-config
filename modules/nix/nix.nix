@@ -60,8 +60,10 @@ in
               "nix-command"
               "flakes"
               # Lix names it singular while CppNix names it plural, for some asinine reason
+              # Support only Lix's version for now
+              # Places that hardcode use of CppNix will just have to avoid using
+              # the pipe operator (like in `devenv.nix` files).
               "pipe-operator" # Lix
-              "pipe-operators" # CppNix
             ];
             http-connections = 50;
             log-lines = 50;
