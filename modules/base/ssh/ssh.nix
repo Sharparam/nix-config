@@ -98,14 +98,14 @@ in
               UserKnownHostsFile = "~/.ssh/known_hosts";
             };
             servers = entryAfter [ "*" ] {
-              header = "Host solaire shanalotte radahn";
+              header = "Host solaire solaire-old shanalotte radahn";
               Hostname = "%h.sharparam.net";
               User = "sharparam";
               ForwardAgent = true;
               PasswordAuthentication = false;
               VerifyHostKeyDNS = true;
             };
-            solaire = entryAfter [ "servers" ] {
+            solaire-old = entryAfter [ "servers" ] {
               Port = 987;
             };
             shanalotte = entryAfter [ "servers" ] {
