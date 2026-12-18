@@ -29,12 +29,16 @@
           jgi = "${jj} git init";
           jgic = "${jj} git init --colocate";
           jgp = "${jj} git push";
+          jgpa = "${jj} git push --remote '*'";
+          jgpA = "${jj} git push --all";
           jgpb = "${jj} git push --bookmark";
           jgpc = "${jj} git push --change";
           jgpd = "${jj} git push --deleted";
           jgpn = "${jj} git push --named";
-          jgpr = "${jj} git push --remote '*'";
+          jgpr = "${jj} git push --remote";
+          jgpR = "${jj} git push --revision";
           jgpt = "${jj} git push --tracked";
+          jgpT = "${jj} git push --tag";
           jl = "${jj} log";
           jn = "${jj} new";
           jr = "${jj} rebase";
