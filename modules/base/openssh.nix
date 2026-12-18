@@ -7,6 +7,7 @@ in
     nixos = {
       services.openssh = {
         enable = mkDefault true;
+        openFirewall = mkDefault true;
 
         hostKeys = mkDefault [
           {
