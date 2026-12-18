@@ -11,6 +11,8 @@ in
       <networking/firewall>
 
       <services/fail2ban>
+
+      <programs/borg>
     ];
 
     nixos = {

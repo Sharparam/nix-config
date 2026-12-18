@@ -6,6 +6,7 @@ let
     <fonts>
 
     <programs/_1password>
+    <programs/borg>
     <programs/discord>
     <programs/ffmpeg>
     <programs/ghostty>
