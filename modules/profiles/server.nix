@@ -8,6 +8,7 @@ in
       # We could include <networking/networkd> here, but it's possible we might
       # want to use different setups depending on the server, so leave it up
       # to each host to choose networking implementation.
+      <networking/firewall>
 
       <services/fail2ban>
     ];
