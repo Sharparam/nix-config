@@ -14,6 +14,8 @@ in
     ];
 
     nixos = {
+      boot.tmp.cleanOnBoot = mkDefault true;
+
       security.pam = {
         sshAgentAuth.enable = mkDefault true;
       };
