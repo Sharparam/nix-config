@@ -8,6 +8,7 @@
           inherit (pkgs)
             just
             nh
+            nixos-anywhere
             oxfmt
             oxlint
             rom
