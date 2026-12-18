@@ -35,3 +35,15 @@ switch *args:
 
 boot *args:
     nh {{ nh_sub }} boot {{ args }}
+
+# Deploy every deploy-rs node, or one host: `just deploy solaire --dry-activate`
+[positional-arguments]
+deploy *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    target={{ quote(flake_path) }}
+    if [[ $# -gt 0 && $1 != -* ]]; then
+        target+="#$1"
+        shift
+    fi
+    exec deploy "$target" "$@"
