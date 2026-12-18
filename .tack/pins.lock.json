@@ -4,6 +4,7 @@
     "claude-code": "github:sadjow/claude-code-nix",
     "darwin": "github:nix-darwin/nix-darwin",
     "den": "github:vic/den/v0.20.0",
+    "deploy-rs": "github:serokell/deploy-rs",
     "direnv-instant": "github:Mic92/direnv-instant",
     "disko": "github:nix-community/disko",
     "emacs-overlay": "github:nix-community/emacs-overlay",
@@ -68,6 +69,15 @@
     "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
     "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
     "lastModified": 1794889876,
+    "public": true
+  },
+  "deploy-rs": {
+    "type": "github",
+    "owner": "serokell",
+    "repo": "deploy-rs",
+    "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
+    "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
+    "lastModified": 1797272072,
     "public": true
   },
   "direnv-instant": {

@@ -26,6 +26,10 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.den]
 url = "github:vic/den/v0.20.0"
 
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+follows = { nixpkgs = "nixpkgs" }
+
 [inputs.direnv-instant]
 url = "github:Mic92/direnv-instant"
 follows = { nixpkgs = "nixpkgs" }
