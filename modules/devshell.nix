@@ -6,6 +6,7 @@
       devShells.default = pkgs.mkShellNoCC {
         packages = builtins.attrValues {
           inherit (pkgs)
+            deploy-rs
             just
             nh
             nixos-anywhere
