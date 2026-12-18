@@ -51,6 +51,9 @@
         settings = {
           on-unmatched = "fatal";
           excludes = [
+            # dotfiles submodule
+            "dotfiles/*"
+
             ".editorconfig"
             #   "*/.editorconfig"
             #   "*/.envrc"
