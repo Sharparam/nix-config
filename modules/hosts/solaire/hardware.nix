@@ -74,10 +74,11 @@
               #
               # Copy-on-write fragments databases and VM images badly, so
               # /var/lib/postgresql is its own subvolume with copy-on-write
-              # disabled (see the tmpfiles rule above). Being a nested
-              # subvolume also keeps it out of @var-lib snapshots: databases
-              # are backed up with pg_dump instead. Do the same for any
-              # other database or VM image store.
+              # disabled (see the tmpfiles rule above). Being a separate
+              # subvolume also keeps it out of @var-lib snapshots (snapshots
+              # don't descend into other subvolumes): databases are backed
+              # up with pg_dump instead. Do the same for any other database
+              # or VM image store.
               #
               # TODO: snapshots + off-site backups with services.btrbk
               # (snapshot @root, @home and @var-lib into /.snapshots, then
@@ -114,7 +115,11 @@
                         mountpoint = "/var/lib";
                         mountOptions = opts;
                       };
-                      # Compression needs copy-on-write, so it's left off.
+                      # compress= is filesystem-wide (the first mount's
+                      # options apply to every subvolume), so leaving it
+                      # out here doesn't turn compression off. Files here
+                      # aren't compressed anyway: btrfs never compresses
+                      # files with copy-on-write disabled (+C).
                       "@postgresql" = {
                         mountpoint = "/var/lib/postgresql";
                         mountOptions = [ "noatime" ];
