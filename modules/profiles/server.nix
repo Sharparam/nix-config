@@ -5,6 +5,10 @@ in
 {
   den.aspects.server = {
     includes = [
+      # We could include <networking/networkd> here, but it's possible we might
+      # want to use different setups depending on the server, so leave it up
+      # to each host to choose networking implementation.
+
       <services/fail2ban>
     ];
 
