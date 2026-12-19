@@ -59,7 +59,7 @@ let
           nix-serve-ng
           nix-update
           nixos-anywhere
-          nixos-rebuild-ng
+          nixos-rebuild
           nixpkgs-review
           nixpkgs-reviewFull
           nurl
