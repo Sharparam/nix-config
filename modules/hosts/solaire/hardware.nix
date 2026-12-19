@@ -80,12 +80,7 @@
               # up with pg_dump instead. Do the same for any other database
               # or VM image store.
               #
-              # TODO: snapshots + off-site backups with services.btrbk
-              # (snapshot @root, @home and @var-lib into /.snapshots, then
-              # `btrfs send` them somewhere off this disk).
-              # Considerations for off-site storage:
-              #   - Backblaze B2
-              #   - Hetzner Storage Box
+              # Borgmatic handles backup to Hetzner storage box (./backup.nix)
               root = {
                 size = "100%";
                 content = {
