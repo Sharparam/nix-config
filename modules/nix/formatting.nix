@@ -116,8 +116,21 @@
             "*.webp"
             "*.ico"
 
+            # Fonts
+            "*.eot"
+            "*.fon"
+            "*.otf"
+            "*.pfb"
+            "*.ttc"
+            "*.ttf"
+            "*.woff"
+            "*.woff2"
+
             # Binary files
             "*.torrent"
+
+            # Ignore legacy site files
+            "pkgs/by-name/solaire/flame/site/*"
 
             # Various non-formattable files in the module tree
             "modules/base/compose/xcompose"

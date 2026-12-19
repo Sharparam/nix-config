@@ -1,0 +1,353 @@
+@font-face {
+    font-family: 'sketchymedium';
+    src: url('sketchy-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'equestriaregular';
+    src: url('equestria-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+    background: black;
+}
+
+div#bg {
+    position: absolute;
+    width: 100%;
+    z-index: -99;
+    margin: 0;
+    padding: 0;
+    background: transparent url('https://i.imgur.com/0sveAxN.jpg') no-repeat fixed top center;
+}
+
+div#abg {
+    position: absolute;
+    width: 100%;
+    z-index: -99;
+    margin: 0;
+    padding: 0;
+    display: none;
+    background: transparent url('https://i.imgur.com/YJVVKNO.jpg') no-repeat fixed top center;
+}
+
+div#wrapper {
+    width: 970px;
+    margin: 0 auto;
+    padding-top: 50px;
+    text-align: center;
+}
+
+div#wrapper > div#flamelogo {
+    width: 184px;
+    height: 184px;
+    margin: 0 auto 60px auto;
+    background: url('https://i.imgur.com/MAomlYb.jpg') no-repeat;
+    -moz-box-shadow: 0 0 30px 30px #FF69B4;
+    -webkit-box-shadow: 0 0 30px 30px #FF69B4;
+    box-shadow: 0 0 30px 30px #FF69B4;
+}
+
+div#wrapper > h1#greeting {
+    font-family: 'Press Start 2P', 'Comic Sans MS', 'Comic Sans', sans-serif;
+    font-size: 21pt;
+}
+
+div#wrapper > div > p {
+    font-size: 13pt;
+}
+
+div#wrapper > div.page {
+    position: absolute;
+    width: 970px;
+    margin: 0 auto;
+    display: none;
+    opacity: 0;
+    bottom: 0;
+}
+
+div#wrapper > div#page1 {
+    top: 400px;
+    display: block;
+    opacity: 1;
+}
+
+div#wrapper > div > img {
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+}
+
+img#wfimage {
+    height: 128px;
+}
+
+code {
+    font-family: Consolas, 'Lucida Console', 'Courier New', 'DejaVu Sans Mono';
+}
+
+div#wrapper > div > * > a {
+    color: white;
+    border-bottom: 1px white dotted;
+    text-decoration: none;
+}
+
+div#turknjd {
+
+}
+
+div#turknjd > div#turknjdimages {
+    position: relative;
+    height: 128px;
+}
+
+div#turknjd > div#turknjdimages > img {
+    position: absolute;
+    height: 128px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+}
+
+div#turknjd > div#turknjdimages > img#turknjdimg {
+    /*width: 171px;*/
+}
+
+div#turknjd > div#turknjdimages > img#twindrimg {
+    /*width: 184.767px;*/
+    display: none;
+}
+
+div#turknjd > p {
+    font-size: small;
+    margin-top: 0;
+}
+
+div#turknjd > p.bubble {
+    position: absolute;
+    padding: 15px;
+    color: #000;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+}
+
+div#turknjd > p#jdline {
+    width: 300px;
+    top: 236px;
+    left: 160px;
+    background: #35d8f9;
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(#35d8f9), to(#1c96f3));
+    background: -moz-linear-gradient(#35d8f9, #1c96f3);
+    background: -o-linear-gradient(#35d8f9, #1c96f3);
+    background: linear-gradient(#35d8f9, #1c96f3);
+    display: none;
+}
+
+div#turknjd > p#jdline:after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    right: 10px;
+    border-width: 0 15px 15px;
+    border-style: solid;
+    border-color: #35d8f9 transparent;
+    display: block; 
+    width: 0;
+}
+
+div#turknjd > p#turkline {
+    width: 300px;
+    top: 239px;
+    right: 167px;
+    background: #5d9;
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(#5d9), to(#0c6));
+    background: -moz-linear-gradient(#5d9, #0c6);
+    background: -o-linear-gradient(#5d9, #0c6);
+    background: linear-gradient(#5d9, #0c6);
+    display: none;
+}
+
+div#turknjd > p#turkline:after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    border-width: 0 15px 15px;
+    border-style: solid;
+    border-color: #5d9 transparent;
+    display: block; 
+    width: 0;
+}
+
+div#turknjd > p#bothline_jd {
+    width: 500px;
+    top: 239px;
+    right: 167px;
+    display: none;
+}
+
+div#turknjd > p#bothline_turk {
+    width: 500px;
+    top: 239px;
+    right: 167px;
+    background: #f9d835;
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(#f9d835), to(#f3961c));
+    background: -moz-linear-gradient(#f9d835, #f3961c);
+    background: -o-linear-gradient(#f9d835, #f3961c);
+    background: linear-gradient(#f9d835, #f3961c);
+    display: none;
+}
+
+div#turknjd > p#bothline_jd:after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 178px;
+    border-width: 0 15px 15px;
+    border-style: solid;
+    border-color: #f9d835 transparent;
+    display: block; 
+    width: 0;
+}
+
+div#turknjd > p#bothline_turk:after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 210px;
+    border-width: 0 15px 15px;
+    border-style: solid;
+    border-color: #f9d835 transparent;
+    display: block; 
+    width: 0;
+}
+
+sup {
+    font-size: 6pt;
+}
+
+div#finale {
+    padding: 0;
+    margin: 0;
+    display: none;
+}
+
+div#finale > div#finalewrapper {
+    margin: 0;
+    padding: 0;
+    width: 755px;
+    text-align: center;
+}
+
+div#finale > div#finalewrapper > img {
+    width: 270px;
+    margin: 0;
+    padding: 0;
+    float: left;
+    -moz-border-radius: 0 0 25px 0;
+    -webkit-border-radius: 0 0 25px 0;
+    border-radius: 0 0 25px 0;
+}
+
+div#finale > div#finalewrapper > div#finaletextwrapper {
+    width: 480px;
+    float: left;
+    padding-left: 5px;
+}
+
+div#finale > div#finalewrapper > div#finaletextwrapper > h1 {
+    margin-top: 0;
+    padding-top: 20px;
+    font-family: 'Press Start 2P', 'Comic Sans MS', 'Comic Sans', sans-serif;
+    font-size: 40pt;
+}
+
+div#finale > div#finalewrapper > div#finaletextwrapper > p > small#emailstatus {
+    display: none;
+}
+
+div#finale > img#aamfplogo {
+    position: absolute;
+    height: 200px;
+    top: 420px;
+    left: 40px;
+    display: none;
+}
+
+div#finale > quote {
+    position: absolute;
+    display: none;
+}
+
+div#finale > quote > h3 {
+    margin-bottom: 0;
+}
+
+div#finale > quote > h3:before {
+    content: '"';
+}
+
+div#finale > quote > h3:after {
+    content: '"';
+}
+
+div#finale > quote > p {
+    margin-top: 2px;
+}
+
+div#finale > quote > p:before {
+    content: '\2014\00a0';
+}
+
+div#finale > quote#walle {
+    top: 670px;
+    left: 150px;
+}
+
+div#finale > quote#walle > h3 {
+    font-size: 20pt;
+    font-family: sketchymedium, sans-serif;
+}
+
+div#finale > quote#flur {
+    top: 50px;
+    right: 300px;
+}
+
+div#finale > quote#flur > h3 {
+    font-size: 25pt;
+    font-family: equestriaregular, sans-serif;
+}
+
+div#finale > quote#sirfap {
+    top: 740px;
+    right: 80px;
+}
+
+div#finale > quote#sirfap > h3 {
+    font-size: 20pt;
+    font-family: 'Comic Sans MS', 'Comic Sans', sans-serif;
+}
+
+div#finale > quote#vijf {
+    top: 200px;
+    right: 100px;
+}
+
+div#finale > quote#vijf > h3 {
+    font-family: Consolas, 'Lucida Console', 'Courier New', 'DejaVu Sans Mono';
+}
