@@ -12,6 +12,7 @@
       <base>
       <server>
 
+      <services/nginx>
       <services/slack-music-status-updater>
     ];
 
