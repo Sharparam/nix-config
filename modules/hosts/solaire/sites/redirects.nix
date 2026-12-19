@@ -30,6 +30,10 @@ let
       to = "sharparam.com";
       aliases = [ "www.sharparam.dev" ];
     };
+    "www.hellberg.family" = {
+      to = "hellberg.family";
+      acmeHost = "hellberg.family";
+    };
     "photos.sharparam.com" = {
       to = "https://www.flickr.com/photos/sharparam";
       acmeHost = "sharparam.com";
