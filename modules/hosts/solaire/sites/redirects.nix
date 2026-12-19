@@ -1,9 +1,13 @@
 { lib, ... }:
 let
   # vhost name -> {
-  #   to: host (optionally with a path prefix) to redirect to, keeping the request URI
+  #   to: where to redirect. Either a host (optionally with a path prefix),
+  #     which keeps the request URI, or a full URL ("https://..."), which
+  #     every request goes to as-is
   #   aliases: extra names for the vhost, sharing its cert (default: none)
   #   code: HTTP status code (default: 308)
+  #   acmeHost: name of an existing cert to use (e.g. "sharparam.com" for the
+  #     wildcard), instead of issuing one for this vhost (default: null)
   # }
   redirects = {
     "adam.hellberg.family".to = "sharparam.com";
@@ -26,6 +30,16 @@ let
       to = "sharparam.com";
       aliases = [ "www.sharparam.dev" ];
     };
+    "photos.sharparam.com" = {
+      to = "https://www.flickr.com/photos/sharparam";
+      acmeHost = "sharparam.com";
+      code = 302;
+    };
+    "pronouns.sharparam.com" = {
+      to = "https://pronouns.cc/@Sharparam";
+      acmeHost = "sharparam.com";
+      code = 302;
+    };
   };
 
   mkRedirect =
@@ -33,15 +47,34 @@ let
       to,
       aliases ? [ ],
       code ? 308,
+      acmeHost ? null,
     }:
     {
       serverAliases = aliases;
       forceSSL = true;
-      enableACME = true;
-      acmeRoot = null; # Disable HTTP-01 webroot
-      globalRedirect = to;
-      redirectCode = code;
-    };
+    }
+    // (
+      if lib.hasInfix "://" to then
+        {
+          locations."/".return = "${toString code} ${to}";
+          # Only used for the HTTP -> HTTPS redirect
+          redirectCode = 308;
+        }
+      else
+        {
+          globalRedirect = to;
+          redirectCode = code;
+        }
+    )
+    // (
+      if acmeHost != null then
+        { useACMEHost = acmeHost; }
+      else
+        {
+          enableACME = true;
+          acmeRoot = null; # Disable HTTP-01 webroot
+        }
+    );
 in
 {
   den.aspects.solaire = {
