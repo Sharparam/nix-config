@@ -7,12 +7,25 @@ let
   # }
   redirects = {
     "adam.hellberg.family".to = "sharparam.com";
-    "adamhellberg.se".to = "sharparam.com";
+    "adamhellberg.com" = {
+      to = "sharparam.com";
+      aliases = [ "www.adamhellberg.com" ];
+    };
+    "adamhellberg.se" = {
+      to = "sharparam.com";
+      aliases = [ "www.adamhellberg.se" ];
+    };
     "rpar.am" = {
       to = "sharparam.com";
-      aliases = [ "sha.rpar.am" ];
+      aliases = [
+        "sha.rpar.am"
+        "www.rpar.am"
+      ];
     };
-    "sharparam.dev".to = "sharparam.com";
+    "sharparam.dev" = {
+      to = "sharparam.com";
+      aliases = [ "www.sharparam.dev" ];
+    };
   };
 
   mkRedirect =
