@@ -13,6 +13,13 @@
             CLOUDFLARE_DNS_API_TOKEN_FILE = config.sops.secrets."acme/cloudflare/dns-api-token".path;
           };
         };
+
+        # Shared cert for sharparam.com sites
+        # `useACMEHost = "sharparam.com";` on the vhost to use
+        security.acme.certs."sharparam.com" = {
+          extraDomainNames = [ "*.sharparam.com" ];
+          group = config.services.nginx.group;
+        };
       };
   };
 }
