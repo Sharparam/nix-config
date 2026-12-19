@@ -10,6 +10,7 @@
     "emacs-overlay": "github:nix-community/emacs-overlay",
     "flake-file": "github:denful/flake-file",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "games-site": "github:Sharparam/games.sharparam.com",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
     "iosevka": "github:Sharparam/Iosevka/v1.0.1",
@@ -124,6 +125,15 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
+    "public": true
+  },
+  "games-site": {
+    "type": "github",
+    "owner": "Sharparam",
+    "repo": "games.sharparam.com",
+    "rev": "c8bc35c044f3316de79e98e79e3ec885bf63b025",
+    "narHash": "sha256-lAlHI6Z+2drI/ZWqHne/FTmF+w76HYSE8mj8aX1Qa/Y=",
+    "lastModified": 1797708399,
     "public": true
   },
   "home-manager": {
