@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Sharparam Tracker</title>
+    <link rel="stylesheet" media="screen" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Sharparam's Tracker</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>Protocol</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TCP/HTTPS</td>
+              <td>
+                <div class="url">
+                  <input
+                    type="text"
+                    value="https://tracker.sharparam.com/announce"
+                    readonly
+                    size="45"
+                  />
+                  <button>Copy</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>UDP</td>
+              <td>
+                <div class="url">
+                  <input
+                    type="text"
+                    value="udp://tracker.sharparam.com:6969/announce"
+                    readonly
+                    size="45"
+                  />
+                  <button>Copy</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p><a href="mrtg">Statistics powered by MRTG</a></p>
+      </header>
+      <article>
+        <h2>Notable torrents</h2>
+        <h3>
+          <a href="https://www.youtube.com/watch?v=eY1XtWyKlJA">
+            Joe Hisaishi Budokan Studio Ghibli 25 Years Concert
+          </a>
+        </h3>
+        <p>
+          Since a
+          <a href="https://www.youtube.com/watch?v=Gpr_ISfWFsk"
+            >previous video of this performance</a
+          >
+          was deleted from YouTube, I decided to immortalize another video of it that is still up. I
+          downloaded it with youtube-dl and now I'm distributing it in torrent form, so that it will
+          (hopefully) live on forever!
+        </p>
+        <p>
+          The YouTube page for the video is
+          <a
+            href="https://web.archive.org/web/20210324153017/https://www.youtube.com/watch?v=eY1XtWyKlJA"
+          >
+            saved in the web archive
+          </a>
+          for posterity, in case you want to view it.
+        </p>
+        <p>
+          The torrent with the video of the performance can be
+          <a href="torrents/Joe.Hisaishi.Budokan.Studio.Ghibli.25.Years.Concert.torrent"
+            >downloaded from this site</a
+          >! Please keep seeding it as there's probably not a lot of people with the torrent around
+          the world, and the live video could be taken down at any moment.
+        </p>
+        <p>
+          If you prefer, there is also
+          <a
+            href="magnet:?xt=urn:btih:8b47e90606e8700537ac7c6906edf7d3174e7296&dn=Joe.Hisaishi.Budokan.Studio.Ghibli.25.Years.Concert&tr=https%3a%2f%2ftracker.sharparam.com%2fannounce"
+          >
+            a magnet link for the torrent </a
+          >.
+        </p>
+      </article>
+    </main>
+    <footer>
+      <hr />
+      <p>Copyright &copy; 2021-2026 by <a href="https://sharparam.com">Adam Hellberg</a>.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
