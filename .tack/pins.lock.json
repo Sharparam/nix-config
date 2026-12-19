@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "apps-site": "github:Sharparam/apps.sharparam.com",
     "catppuccin": "github:catppuccin/nix",
     "claude-code": "github:sadjow/claude-code-nix",
     "darwin": "github:nix-darwin/nix-darwin",
@@ -28,6 +29,15 @@
     "systems": "github:nix-systems/default",
     "tack": "github:manic-systems/tack",
     "treefmt-nix": "github:numtide/treefmt-nix"
+  },
+  "apps-site": {
+    "type": "github",
+    "owner": "Sharparam",
+    "repo": "apps.sharparam.com",
+    "rev": "bbc041678b9bf8115664326a000dc0a4d22b226c",
+    "narHash": "sha256-1FxdvEmVDPYKgZOngd+5WOC4//nfR8ex0U0V32jDxYg=",
+    "lastModified": 1797710325,
+    "public": true
   },
   "catppuccin": {
     "type": "github",

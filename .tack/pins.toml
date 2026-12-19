@@ -11,6 +11,10 @@ nix-darwin = "darwin"
 nixpkgs-lib = "nixpkgs-lib"
 systems = "systems"
 
+[inputs.apps-site]
+url = "github:Sharparam/apps.sharparam.com"
+follows = { nixpkgs = "nixpkgs" }
+
 [inputs.catppuccin]
 url = "github:catppuccin/nix"
 follows = { nixpkgs = "nixpkgs" }
