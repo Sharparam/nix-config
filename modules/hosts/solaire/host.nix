@@ -22,6 +22,7 @@
       };
 
       users = {
+        motd = builtins.readFile ./motd.txt;
         mutableUsers = false;
         users = {
           sharparam = {
