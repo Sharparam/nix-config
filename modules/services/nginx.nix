@@ -7,6 +7,22 @@ in
 {
   services.nginx = {
     nixos = { pkgs, ... }: {
+      # gixy (run by services.nginx.validateConfigFile) doesn't know about
+      # add_header_inherit, and flags every nested add_header as dropping
+      # the global headers. Skip that check, since with merge it's wrong.
+      nixpkgs.overlays = [
+        (final: prev: {
+          gixy = final.symlinkJoin {
+            inherit (prev.gixy) name meta;
+            paths = [ prev.gixy ];
+            nativeBuildInputs = [ final.makeWrapper ];
+            postBuild = ''
+              wrapProgram $out/bin/gixy --set GIXY_SKIPS add_header_redefinition
+            '';
+          };
+        })
+      ];
+
       networking.firewall.allowedTCPPorts = [
         80
         443
@@ -46,6 +62,15 @@ in
             ${realIpsFromList cfipv4}
             ${realIpsFromList cfipv6}
             real_ip_header CF-Connecting-IP;
+
+            # Use `add_header` in server/location blocks add to these
+            # instead of replacing them (nginx >= 1.29.3)
+            add_header_inherit merge;
+
+            add_header X-Frame-Options "DENY" always;
+            add_header X-Content-Type-Options "nosniff" always;
+            add_header X-XSS-Protection "1; mode=block" always;
+            add_header Referrer-Policy "same-origin" always;
           '';
       };
     };

@@ -22,6 +22,7 @@
     "nvf": "github:NotAShelf/nvf",
     "paneru": "github:karinushka/paneru",
     "pkgs-by-name-for-flake-parts": "github:drupol/pkgs-by-name-for-flake-parts",
+    "sharparam-site": "github:Sharparam/sharparam.github.io",
     "sops-nix": "github:Mic92/sops-nix",
     "systems": "github:nix-systems/default",
     "tack": "github:manic-systems/tack",
@@ -235,6 +236,15 @@
     "rev": "da796090e8b34326a4aaf0c173df514f135b3907",
     "narHash": "sha256-PC+g00FlwHgA/MyejBAEtQLRnrZLiA/Eo7i0rEkZ7bE=",
     "lastModified": 1789628227,
+    "public": true
+  },
+  "sharparam-site": {
+    "type": "github",
+    "owner": "Sharparam",
+    "repo": "sharparam.github.io",
+    "rev": "8cab0abb6dd526e9ab24026c437d0c517ea2db7c",
+    "narHash": "sha256-uwSi6idZBMn0atl+5zOhSTjYNJpXbSNDvQgRNRxfUcA=",
+    "lastModified": 1797652374,
     "public": true
   },
   "sops-nix": {
