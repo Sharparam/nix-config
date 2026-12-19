@@ -12,6 +12,10 @@ in
 
       # Required by firewalld's default nftables backend
       networking.nftables.enable = mkDefault true;
+
+      systemd.services.tailscaled.serviceConfig.Environment = [
+        "TS_DEBUG_FIREWALL_MODE=nftables"
+      ];
     };
   };
 }

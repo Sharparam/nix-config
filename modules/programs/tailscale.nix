@@ -4,11 +4,21 @@ let
 in
 {
   programs.tailscale = {
-    nixos = {
-      services.tailscale = {
-        enable = mkDefault true;
+    nixos =
+      { config, ... }:
+      let
+        cfg = config.services.tailscale;
+      in
+      {
+        services.tailscale = {
+          enable = mkDefault true;
+        };
+
+        networking.firewall = {
+          allowedUDPPorts = [ cfg.port ];
+          trustedInterfaces = [ cfg.interfaceName ];
+        };
       };
-    };
     darwin = {
       homebrew = {
         casks = [ "tailscale-app" ];

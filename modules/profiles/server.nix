@@ -24,6 +24,11 @@ in
 
       services = {
         openssh.settings.AllowUsers = [ "deploy" ];
+
+        tailscale = {
+          # openFirewall = mkDefault true;
+          useRoutingFeatures = mkDefault "server";
+        };
       };
     };
   };
