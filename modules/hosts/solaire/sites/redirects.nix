@@ -34,6 +34,10 @@ let
       to = "hellberg.family";
       acmeHost = "hellberg.family";
     };
+    "www.sharparam.org" = {
+      to = "sharparam.org";
+      acmeHost = "sharparam.org";
+    };
     "photos.sharparam.com" = {
       to = "https://www.flickr.com/photos/sharparam";
       acmeHost = "sharparam.com";
