@@ -116,6 +116,9 @@
             "*.webp"
             "*.ico"
 
+            # Binary files
+            "*.torrent"
+
             # Various non-formattable files in the module tree
             "modules/base/compose/xcompose"
             "modules/base/vim/vimrc"
