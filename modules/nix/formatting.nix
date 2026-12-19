@@ -114,6 +114,7 @@
             "*.jpeg"
             "*.svg"
             "*.webp"
+            "*.ico"
 
             # Various non-formattable files in the module tree
             "modules/base/compose/xcompose"
