@@ -1,32 +1,8 @@
 {
   inputs,
   den,
-  lib,
   ...
 }:
-let
-  # WORKAROUND (den v0.20.0): the `inputs'`/`self'` batteries' `{ user, host }`
-  # include is unguarded, so in a standalone `user@host` home (which now binds a
-  # synthetic host and user) it fires alongside the `{ home }` include and
-  # `_module.args.inputs'` gets defined twice. Only run it for real hosts,
-  # matching the `? class` guards den already has on the other branches.
-  # Remove once fixed upstream.
-  guardUserInclude =
-    battery:
-    battery
-    // {
-      includes = map (
-        inc:
-        let
-          args = if lib.isFunction inc then lib.functionArgs inc else { };
-        in
-        if args ? user && args ? host then
-          { user, host }: if host ? class then inc { inherit user host; } else { }
-        else
-          inc
-      ) battery.includes;
-    };
-in
 {
   _module.args.__findFile = den.lib.__findFile;
 
@@ -36,7 +12,7 @@ in
 
   # other inputs may be defined at a module using them.
   # Does not have nixpkgs input(?)
-  flake-file.inputs.den.url = "github:vic/den/v0.20.0";
+  flake-file.inputs.den.url = "github:denful/den/v0.21.0";
 
   # Adopt den's post-v0.20 behaviour now.
   # Remove when den drops transition defaults (2027-01-01).
@@ -44,8 +20,8 @@ in
   den.migrations.user-host-content.acknowledged = true;
 
   den.default.includes = [
-    (guardUserInclude den.provides.inputs')
-    (guardUserInclude den.provides.self')
+    den.provides.inputs'
+    den.provides.self'
   ];
 
   den.schema.host = {

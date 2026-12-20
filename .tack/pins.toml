@@ -28,7 +28,7 @@ url = "github:nix-darwin/nix-darwin"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.den]
-url = "github:vic/den/v0.20.0"
+url = "github:denful/den/v0.21.0"
 
 [inputs.deploy-rs]
 url = "github:serokell/deploy-rs"

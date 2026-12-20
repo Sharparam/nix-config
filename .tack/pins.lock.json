@@ -4,7 +4,7 @@
     "catppuccin": "github:catppuccin/nix",
     "claude-code": "github:sadjow/claude-code-nix",
     "darwin": "github:nix-darwin/nix-darwin",
-    "den": "github:vic/den/v0.20.0",
+    "den": "github:denful/den/v0.21.0",
     "deploy-rs": "github:serokell/deploy-rs",
     "direnv-instant": "github:Mic92/direnv-instant",
     "disko": "github:nix-community/disko",
@@ -76,11 +76,11 @@
   },
   "den": {
     "type": "github",
-    "owner": "vic",
+    "owner": "denful",
     "repo": "den",
-    "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
-    "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
-    "lastModified": 1794889876,
+    "rev": "e57f32c11b4caf37611dbd7b215699a7efe1c225",
+    "narHash": "sha256-/bGNvKsAc9g3Zywp/q3qi8twc+caEyt6nmi4BIE5nw0=",
+    "lastModified": 1797622111,
     "public": true
   },
   "deploy-rs": {
