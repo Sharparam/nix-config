@@ -1,0 +1,23 @@
+Copy the bare .drv to the remote store for --remote-build.
+
+deploy-rs 1.0.0 passes `<drv>^out` to `nix copy --derivation`. Lix 2.96
+resolves that to the output path, which was never built locally, and fails
+with "path ... does not exist in the store". With the bare .drv it copies the
+derivation closure as intended. The later remote `nix build <drv>^out` is
+unaffected.
+
+Drop this once either upstream is fixed:
+- https://github.com/serokell/deploy-rs/issues/413
+- https://git.lix.systems/lix-project/lix/issues/1309
+
+--- a/src/push.rs
++++ b/src/push.rs
+@@ -497,7 +497,7 @@
+             .arg("--to")
+             .arg(&store_address)
+             .arg("--derivation")
+-            .arg(derivation_name)
++            .arg(derivation_name.trim_end_matches("^out"))
+             .env("NIX_SSHOPTS", ssh_opts_str.clone());
+ 
+         if let Some(pb) = &data.deploy_data.progressbar {
