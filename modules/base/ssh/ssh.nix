@@ -93,9 +93,14 @@ in
               ControlPersist = "5m";
               ForwardAgent = false;
               HashKnownHosts = false;
+              # Post-quantum key exchange first. OpenSSH >= 10.0 already does
+              # this, but macOS' /etc/ssh/crypto.conf puts classical
+              # ecdh-sha2-nistp256 ahead of it.
+              KexAlgorithms = "^mlkem768x25519-sha256";
               ServerAliveCountMax = 3;
               ServerAliveInterval = 0;
-              UserKnownHostsFile = "~/.ssh/known_hosts";
+              # see ./known-hosts.nix
+              UserKnownHostsFile = "~/.ssh/known_hosts ~/.ssh/known_hosts.managed";
             };
             servers = entryAfter [ "*" ] {
               header = "Host solaire shanalotte radahn";
@@ -104,6 +109,12 @@ in
               ForwardAgent = true;
               PasswordAuthentication = false;
               VerifyHostKeyDNS = true;
+            };
+            # Place before "servers" in order to override `VerifyHostKeyDNS`
+            solaire = entryBefore [ "servers" ] {
+              HostKeyAlgorithms = "^ssh-mldsa44-ed25519";
+              # SSHFP has no support for mldsa44 yet
+              VerifyHostKeyDNS = false;
             };
             shanalotte = entryAfter [ "servers" ] {
               Port = 987;
