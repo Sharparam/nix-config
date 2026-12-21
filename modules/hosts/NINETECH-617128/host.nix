@@ -71,6 +71,7 @@ in
         <work>
 
         <programs/ai/claude>
+        <programs/ai/omp>
         <programs/rex>
       ];
 
