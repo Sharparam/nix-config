@@ -41,6 +41,20 @@ let
     { host, user }:
     if host ? class then { user.openssh.authorizedKeys.keys = user.ssh.authorizedKeys; } else { };
 
+  tailnet = "rohu-gentoo.ts.net";
+
+  # Hosts to forward the SSH agent to when connecting with `tailscale ssh`.
+  # Root on these hosts can use the agent while connected.
+  tailscaleServers = [
+    "radahn"
+    "solaire"
+  ];
+
+  # `tailscale ssh` passes the MagicDNS name with a trailing dot, and ssh
+  # matches `Host` patterns literally, so both forms are needed.
+  tailscaleHostRule =
+    hosts: "Host " + lib.concatMapStringsSep " " (host: "${host}.${tailnet} ${host}.${tailnet}.") hosts;
+
   # Standalone homes (non-NixOS machines) have no OS module to do it for them.
   home = { home }: authKeysModule home.ssh.authorizedKeys;
 in
@@ -109,6 +123,14 @@ in
               ForwardAgent = true;
               PasswordAuthentication = false;
               VerifyHostKeyDNS = true;
+            };
+            # `tailscale ssh <host>` rewrites the host to its MagicDNS name, so
+            # the "servers" block doesn't match. The agent is needed for sudo
+            # (`pam_ssh_agent_auth`).
+            servers-tailscale = entryAfter [ "servers" ] {
+              header = tailscaleHostRule tailscaleServers;
+              User = "sharparam";
+              ForwardAgent = true;
             };
             # Place before "servers" in order to override `VerifyHostKeyDNS`
             solaire = entryBefore [ "servers" ] {
