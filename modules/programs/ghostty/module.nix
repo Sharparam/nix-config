@@ -3,6 +3,10 @@ let
   inherit (lib) mkDefault optionals;
 in
 {
+  # Include the terminfo everywhere we include the base setup, even if ghostty itself isn't
+  # included.
+  den.aspects.base.nixos = { pkgs, ... }: { environment.systemPackages = [ pkgs.ghostty.terminfo ]; };
+
   programs.ghostty = {
     darwin = {
       homebrew.casks = [ "ghostty" ];
