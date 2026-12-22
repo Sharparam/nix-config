@@ -72,7 +72,22 @@
     "rev": "1396a335e0dc37fe89054a3ebb8dca21361af30d",
     "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
     "lastModified": 1797704897,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/9qsiq5s5ndwvd0yqr8f8jxbh348ij5hw-source",
+      "narHash": "sha256-T3XEmwtKIEsH9XevcNz4WcRU7LkdmoWBIMvUA6shHV0=",
+      "lastModified": 1797704897,
+      "patches": [
+        {
+          "source": "https://github.com/nix-darwin/nix-darwin/pull/1965",
+          "url": "https://github.com/nix-darwin/nix-darwin/pull/1965",
+          "file": "patches/darwin/pr-1965.patch",
+          "sha256": "882c05429407720e53bdbc8d967e57e9d5cb2b9446eab82cd97302eb510dec53",
+          "head": "f83cf6ec419eabc8f000f49fd2a84534ac15c480"
+        }
+      ],
+      "diff": "c59efdfd3b7eab6fe1304450f5c9d5f1961e2b94ffaa5874fb5dee188c4e3438"
+    }
   },
   "den": {
     "type": "github",

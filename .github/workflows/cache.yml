@@ -65,6 +65,11 @@ jobs:
           # 5 GB quota with throwaway builds.
           skipPush: ${{ github.ref != 'refs/heads/main' }}
 
+      # Evaluation doesn't build pins patched by tack (flake-file.inputs.*.patches),
+      # it only reads them from the store, so they need to be built beforehand.
+      - name: Build patched pins
+        run: nix-build .tack -A _patched --no-out-link
+
       - name: Build
         run: nix build --no-link --print-build-logs --keep-going ${{ matrix.targets }}
 

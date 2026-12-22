@@ -26,6 +26,7 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.darwin]
 url = "github:nix-darwin/nix-darwin"
 follows = { nixpkgs = "nixpkgs" }
+patches = ["https://github.com/nix-darwin/nix-darwin/pull/1965"]
 
 [inputs.den]
 url = "github:denful/den/v0.21.0"

@@ -7,12 +7,6 @@ in
     os = {
       services.openssh = {
         enable = mkDefault true;
-      };
-    };
-
-    nixos = {
-      services.openssh = {
-        openFirewall = mkDefault true;
 
         hostKeys = mkDefault [
           {
@@ -30,6 +24,12 @@ in
             type = "mldsa44-ed25519";
           }
         ];
+      };
+    };
+
+    nixos = {
+      services.openssh = {
+        openFirewall = mkDefault true;
 
         ports = mkDefault [ 22 ];
 
@@ -45,24 +45,6 @@ in
         };
 
         startWhenNeeded = true;
-      };
-    };
-
-    darwin = {
-      services.openssh = {
-        # nix-darwin does not support mldsa44-ed25519 (yet?)
-        hostKeys = mkDefault [
-          {
-            path = "/etc/ssh/ssh_host_rsa_key";
-            type = "rsa";
-            bits = 4096;
-          }
-          {
-            path = "/etc/ssh/ssh_host_ed25519_key";
-            type = "ed25519";
-            bits = 4096;
-          }
-        ];
       };
     };
   };
