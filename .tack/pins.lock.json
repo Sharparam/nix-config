@@ -52,9 +52,9 @@
     "type": "github",
     "owner": "sadjow",
     "repo": "claude-code-nix",
-    "rev": "1654b9fecfa837b7162cb2c0508f84a1e083d713",
-    "narHash": "sha256-zyKVYlg3hJOzX5dzAQBgWzvKiNU0YKl1K+X7jyFxONQ=",
-    "lastModified": 1797883274,
+    "rev": "acded5e7ea142955ecd193c1e95738a4b2f96bfd",
+    "narHash": "sha256-ZK2gbumP+IzS89hpOyP199mN4xn9xl4I0gGUuAmgHbw=",
+    "lastModified": 1797919299,
     "public": true
   },
   "crane": {
@@ -177,9 +177,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "f740d716ab38d02dad1859acb6651581acf1b861",
-    "narHash": "sha256-6ftYdHFzzwbOXtFf+W6SkzoKixMfJo7+ReRvgvuC1Ao=",
-    "lastModified": 1797889543,
+    "rev": "e74d995463b46319bf3099c232e768a1316e562c",
+    "narHash": "sha256-GfnyDbRNTTvoq4JnLSy+d3jRMTDyklHALmmctLYRoto=",
+    "lastModified": 1797914558,
     "public": true
   },
   "nix-index-database": {
