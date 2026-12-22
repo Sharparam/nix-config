@@ -144,6 +144,10 @@ in
             radahn = entryAfter [ "servers" ] {
               Port = 987;
             };
+            ranni = {
+              header = "Host ranni ranni.home.sharparam.net ranni.${tailnet} ranni.${tailnet}.";
+              User = "deck";
+            };
             seedbox = {
               Hostname = "ds16999.seedhost.eu";
               Port = 22;
