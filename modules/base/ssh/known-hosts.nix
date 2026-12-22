@@ -2,7 +2,7 @@
 let
   pinned = {
     "solaire.sharparam.net" = map (type: ../../hosts/solaire/keys/ssh_host_${type}_key.pub) [
-      "mldsa44-ed25519"
+      "mldsa44_ed25519"
       "ed25519"
       "rsa"
     ];
